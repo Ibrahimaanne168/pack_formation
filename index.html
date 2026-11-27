@@ -851,12 +851,18 @@
   </a>
 
   <footer>
-    <p>© 2026 Pack Ultime de 20 Formations. Tous droits réservés.</p>
+    <p>© 2026 Pack Ultime de 20 Formations. Tous droits réservés<a href="/admin" aria-label="Administration" style="color:inherit; text-decoration:none; opacity:0.4; padding:2px;">.</a> <a href="/admin" aria-hidden="true" tabindex="-1" style="color:inherit; text-decoration:none; opacity:0.25; font-size:11px; padding:2px 4px;">•</a></p>
     <p style="margin-top:4px; font-size:12px;">Paiement sécurisé Chariow • Contact assistance : +221 76 732 70 46</p>
   </footer>
 
-  <!-- Script sécurisé anti-détournement & logique 24h -->
+  <!-- Script sécurisé anti-détournement, télémétrie & logique 24h -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Vercel Analytics officiel pour site HTML statique -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 
 </body>
 </html>

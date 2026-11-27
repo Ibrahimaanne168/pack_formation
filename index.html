@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.3">
 
   <style>
     :root {
@@ -476,6 +476,103 @@
       outline: 3px solid var(--blue);
       outline-offset: 2px;
     }
+
+    /* RESPONSIVE PC & TABLETTE */
+    @media (min-width: 768px) {
+      .wrap {
+        max-width: 820px;
+        padding-inline: 24px;
+      }
+
+      section {
+        padding-block: 18px;
+      }
+
+      header.hero-header {
+        display: grid;
+        grid-template-columns: 310px 1fr;
+        gap: 28px;
+        align-items: center;
+        padding: 24px;
+      }
+
+      .pack-visual {
+        margin-bottom: 0;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .pricing-line {
+        gap: 12px;
+        margin-block: 12px;
+      }
+
+      .price-now {
+        font-size: 28px;
+      }
+
+      .card {
+        padding: 24px;
+        border-radius: 16px;
+      }
+
+      .check-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 20px;
+      }
+
+      .targets-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .target-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        text-align: left;
+      }
+
+      .target-badge {
+        margin-bottom: 6px;
+      }
+
+      .guarantee-box {
+        padding: 22px;
+      }
+
+      .guarantee-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .offer-card {
+        padding: 28px;
+        max-width: 640px;
+        margin-inline: auto;
+      }
+
+      .offer-now-price {
+        font-size: 32px;
+      }
+
+      .support-card {
+        padding: 24px;
+        max-width: 640px;
+        margin-inline: auto;
+      }
+
+      .btn-wa-block {
+        max-width: 360px;
+      }
+
+      .wa-float-btn {
+        right: 28px;
+        bottom: 28px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -491,39 +588,41 @@
   <main class="wrap">
 
     <!-- SECTION 2 : EN-TÊTE PRODUIT -->
-    <header class="card" style="margin-top:14px;">
+    <header class="card hero-header" style="margin-top:14px;">
       <div class="pack-visual">
         <img src="assets/images/pack-cover.jpg" alt="Pack Ultime de 20 Formations" width="528" height="660" fetchpriority="high">
       </div>
 
-      <h1>Pack de 20 Formations</h1>
+      <div class="hero-content">
+        <h1>Pack de 20 Formations</h1>
 
-      <div class="pricing-line">
-        <span class="price-old">15 000 FCFA</span>
-        <span class="price-now">7 500 FCFA</span>
-        <span class="badge-discount">-50 % AUJOURD'HUI</span>
-      </div>
+        <div class="pricing-line">
+          <span class="price-old">15 000 FCFA</span>
+          <span class="price-now">7 500 FCFA</span>
+          <span class="badge-discount">-50 % AUJOURD'HUI</span>
+        </div>
 
-      <p style="margin-top:6px; font-size:15px; line-height:1.5;">
-        🎯 <mark class="hl">Développez vos compétences, maîtrisez les outils numériques et explorez de nouvelles opportunités.</mark>
-      </p>
+        <p style="margin-top:6px; font-size:15px; line-height:1.5;">
+          🎯 <mark class="hl">Développez vos compétences, maîtrisez les outils numériques et explorez de nouvelles opportunités.</mark>
+        </p>
 
-      <div style="margin-top:14px;">
-        <a class="btn-main" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
-          👉 Accéder au pack immédiatement
-        </a>
-      </div>
+        <div style="margin-top:14px;">
+          <a class="btn-main" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
+            👉 Accéder au pack immédiatement
+          </a>
+        </div>
 
-      <div class="trust-mention">
-        🔒 <span>Paiement 100 % sécurisé via Chariow</span>
-      </div>
+        <div class="trust-mention">
+          🔒 <span>Paiement 100 % sécurisé via Chariow</span>
+        </div>
 
-      <div class="pay-badges-row">
-        <span class="pay-badge-pill">Wave</span>
-        <span class="pay-badge-pill">Orange Money</span>
-        <span class="pay-badge-pill">MTN</span>
-        <span class="pay-badge-pill">Moov</span>
-        <span class="pay-badge-pill">Carte Bancaire</span>
+        <div class="pay-badges-row">
+          <span class="pay-badge-pill">Wave</span>
+          <span class="pay-badge-pill">Orange Money</span>
+          <span class="pay-badge-pill">MTN</span>
+          <span class="pay-badge-pill">Moov</span>
+          <span class="pay-badge-pill">Carte Bancaire</span>
+        </div>
       </div>
     </header>
 

@@ -5,65 +5,593 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pack Ultime de 20 Formations — 7 500 FCFA</title>
   <meta name="description" content="Développez vos compétences dans 6 domaines clés du numérique avec le Pack Ultime de 20 Formations.">
-
-  <!-- Sécurité & Protection (Headers Client) -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Typographie du Design System : Plus Jakarta Sans (600, 700, 800) & Inter (400, 500, 600) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Feuilles de style propres -->
-  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Pack Ultime 20 Formations
+       Bleu sobre, zéro dégradé, zéro violet, zéro glow
+    ============================================================ */
+    :root {
+      --blue:       #1D4ED8;
+      --blue-dark:  #0B2A66;
+      --blue-soft:  #EAF1FF;
+      --blue-line:  #C9DAFF;
+      --ink:        #111827;
+      --muted:      #5B6472;
+      --bg:         #F7F9FC;
+      --card:       #FFFFFF;
+      --line:       #E5E9F0;
+      --gold:       #FFC83D;
+      --gold-soft:  #FFE58A;
+      --cream:      #FFF8E6;
+      --cream-line: #F1D28A;
+      --wa:         #25D366;
+      --radius:     14px;
+      --shadow:     0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.07);
+      --font-head:  "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-body:  "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      color: var(--blue-dark);
+      text-align: left;
+    }
+    h1 { font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+    h2 { font-size: 20px; line-height: 1.25; font-weight: 800; }
+    h3 { font-size: 16px; line-height: 1.3; font-weight: 700; }
+    p  { margin: 0; }
+    strong { font-weight: 600; color: var(--ink); }
+    a  { color: inherit; text-decoration: none; }
+
+    mark.hl {
+      background: var(--gold-soft);
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
+      display: inline;
+    }
+
+    /* ---- Layout ---- */
+    .wrap {
+      max-width: 560px;
+      margin-inline: auto;
+      padding-inline: 16px;
+      position: relative;
+    }
+
+    section { padding-block: 14px; }
+
+    .head-left { text-align: left; margin-bottom: 12px; }
+
+    .tag-marker {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #111827;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .title-sec { font-size: 20px; font-weight: 800; color: var(--blue-dark); }
+    .sub-sec   { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+
+    /* ---- BANDEAU STICKY ---- */
+    .top-promo {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      width: 100%;
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 7px 12px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,.14);
+    }
+    .top-promo-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      line-height: 1.35;
+      font-weight: 700;
+      font-family: var(--font-body);
+    }
+    .clock-val {
+      color: var(--gold);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-family: var(--font-head);
+    }
+
+    /* ---- CARTE BLANCHE ---- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---- VISUEL PRODUIT ---- */
+    .pack-visual {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    .pack-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ---- LIGNE DE PRIX ---- */
+    .pricing-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      margin-block: 10px;
+    }
+    .price-now {
+      font-family: var(--font-head);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .price-old {
+      font-size: 15px;
+      color: var(--muted);
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+    .badge-discount {
+      background: var(--gold);
+      color: #3B2A00;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ---- BOUTON PRINCIPAL ---- */
+    .btn-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      background: var(--blue);
+      color: #fff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: background .15s ease, transform .1s ease;
+    }
+    .btn-main:hover  { background: #1E40AF; }
+    .btn-main:active { transform: scale(.98); }
+
+    /* ---- TRUST & BADGES ---- */
+    .trust-mention {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .pay-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pay-badge-pill {
+      background: #F3F4F6;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ---- LISTES À COCHES ---- */
+    .check-list { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+    .check-list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---- DOMAINES ---- */
+    .domains-stack { display: grid; gap: 10px; }
+    .domain-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .domain-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .domain-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+    .domain-items li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .domain-items li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---- POUR QUI ---- */
+    .targets-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .target-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .target-item:last-child { border-bottom: none; }
+    .target-ico { font-size: 20px; line-height: 1.2; flex-shrink: 0; }
+    .target-text h3 { font-size: 15px; font-weight: 700; color: var(--blue-dark); margin-bottom: 2px; }
+    .target-text p  { font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+    /* ---- CARTE OFFRE MI-PAGE & FINALE ---- */
+    .offer-card {
+      background: var(--card);
+      border: 2px solid var(--blue);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .offer-card h2 { font-size: 19px; font-weight: 800; color: var(--blue-dark); text-align: center; }
+    .offer-card p  { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .offer-pricing {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      margin-block: 12px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+    .offer-now-price {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* ---- GARANTIE ---- */
+    .guarantee-box {
+      background: var(--cream);
+      border: 1px solid var(--cream-line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .guarantee-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #7A5B00;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guarantee-desc { color: #6B4F00; font-size: 14px; line-height: 1.5; margin-bottom: 10px; }
+    .guarantee-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; border-top: 1px solid rgba(241,210,138,.5); padding-top: 10px; }
+    .guarantee-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7A5B00;
+    }
+    .guarantee-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0; top: 1px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--cream-line);
+    }
+
+    /* ---- FAQ ---- */
+    .faq-stack { display: grid; gap: 8px; }
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color .15s;
+    }
+    details[open] { border-color: var(--blue-line); }
+    summary {
+      cursor: pointer;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--blue-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 14px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .toggle-icon { color: var(--blue); font-size: 18px; font-weight: 700; line-height: 1; transition: transform .2s; }
+    details[open] .toggle-icon { transform: rotate(45deg); }
+    details p { padding: 0 14px 14px; color: var(--ink); font-size: 14px; line-height: 1.5; border-top: 1px solid #F3F4F6; padding-top: 10px; }
+
+    /* ---- SUPPORT WHATSAPP ---- */
+    .support-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .support-card h2 { font-size: 18px; color: var(--blue-dark); text-align: center; }
+    .support-card p  { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .btn-wa-block {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--wa);
+      color: #fff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      margin-top: 12px;
+      width: 100%;
+      max-width: 380px;
+      transition: background .15s;
+    }
+    .btn-wa-block:hover { background: #1EBE5D; }
+    .btn-wa-block svg { flex-shrink: 0; }
+
+    /* ---- BARRE FIXE BAS ---- */
+    .fixed-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -2px 12px rgba(16,24,40,.08);
+      padding: 10px 16px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+    }
+    .fixed-bar-inner {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fixed-price-wrap {
+      display: flex;
+      flex-direction: column;
+      white-space: nowrap;
+    }
+    .fixed-now-price {
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .fixed-old-price {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+    .btn-fixed-buy {
+      background: var(--blue);
+      color: #fff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .btn-fixed-buy:hover { background: #1E40AF; }
+
+    /* ---- WHATSAPP FLOTTANT ---- */
+    .wa-float-btn {
+      position: fixed;
+      right: 14px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      z-index: 55;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,.18);
+      transition: transform .15s;
+    }
+    .wa-float-btn:hover { transform: scale(1.06); }
+    .wa-float-btn svg { width: 24px; height: 24px; fill: currentColor; }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      padding-block: 18px 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ---- ACCESSIBILITÉ ---- */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
 
   <!-- SECTION 1 : BANDEAU DU HAUT (OFFRE + CHRONO) -->
   <aside class="top-promo" aria-label="Offre promotionnelle">
     <div class="top-promo-inner">
-      <span><span class="emoji">⚡</span> Offre Spéciale -50 % : 7 500 FCFA au lieu de 15 000 FCFA. Fin dans :</span>
+      <span>⚡ Offre Spéciale -50 % : 7 500 FCFA au lieu de 15 000 FCFA. Fin dans :</span>
       <span class="clock-val" id="clock">23:59:59</span>
     </div>
   </aside>
 
   <main class="wrap">
-    
+
     <!-- SECTION 2 : EN-TÊTE PRODUIT -->
-    <header class="card" style="margin-top: 14px;">
-      <!-- Visuel produit pleine largeur, radius 12px, ombre douce -->
+    <header class="card" style="margin-top:14px;">
       <div class="pack-visual">
         <img src="assets/images/pack-cover.jpg" alt="Pack Ultime de 20 Formations" width="528" height="660" fetchpriority="high">
       </div>
 
       <h1 class="hero-title">Pack de 20 Formations</h1>
 
-      <!-- Ligne de prix sans retour à la ligne -->
       <div class="pricing-line">
         <span class="price-old">15 000 FCFA</span>
         <span class="price-now">7 500 FCFA</span>
         <span class="badge-discount">-50 % AUJOURD'HUI</span>
       </div>
 
-      <!-- Phrase d'accroche surlignée en jaune -->
-      <p style="margin-top: 6px; font-size: 15px; line-height: 1.5;">
-        <span class="emoji">🎯</span> <mark class="hl">Développez vos compétences, maîtrisez les outils numériques et explorez de nouvelles opportunités.</mark>
+      <p style="margin-top:6px; font-size:15px; line-height:1.5;">
+        🎯 <mark class="hl">Développez vos compétences, maîtrisez les outils numériques et explorez de nouvelles opportunités.</mark>
       </p>
 
-      <!-- Bouton principal plein bleu -->
-      <div style="margin-top: 14px;">
+      <div style="margin-top:14px;">
         <a class="btn-main" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
           👉 Accéder au pack immédiatement
         </a>
       </div>
 
-      <!-- Mention sécurité et badges de paiement discrets -->
       <div class="trust-mention">
-        <span class="emoji">🔒</span>
-        <span>Paiement 100 % sécurisé via Chariow</span>
+        🔒 <span>Paiement 100 % sécurisé via Chariow</span>
       </div>
-      
+
       <div class="pay-badges-row">
         <span class="pay-badge-pill">Wave</span>
         <span class="pay-badge-pill">Orange Money</span>
@@ -73,24 +601,24 @@
       </div>
     </header>
 
-    <!-- SECTION 3 : TEXTE D'ACCROCHE / « CE PACK EST FAIT POUR TOI » + « CE QUE TU VAS DÉCOUVRIR » -->
+    <!-- SECTION 3 : ACCROCHE + CE QUE TU VAS DÉCOUVRIR -->
     <section>
       <div class="card">
-        <p style="font-size: 15px; line-height: 1.55; color: var(--ink);">
-          Tu souhaites apprendre de nouvelles compétences, développer tes connaissances et découvrir des opportunités pour gagner de l’argent sur Internet ?
+        <p style="font-size:15px; line-height:1.55; color:var(--ink);">
+          Tu souhaites apprendre de nouvelles compétences, développer tes connaissances et découvrir des opportunités pour gagner de l'argent sur Internet ?
         </p>
 
-        <p style="font-size: 15px; font-weight: 600; color: var(--blue-dark); margin-top: 8px;">
+        <p style="font-size:15px; font-weight:600; color:var(--blue-dark); margin-top:8px;">
           Ce pack est fait pour toi ! ❤️
         </p>
 
-        <p style="font-size: 14.5px; color: var(--muted); margin-top: 8px; line-height: 1.5;">
-          Découvre plus de 20 formations pratiques réunies dans un seul pack pour t’aider à <strong>apprendre, évoluer et développer tes projets personnels ou professionnels</strong>.
+        <p style="font-size:14.5px; color:var(--muted); margin-top:8px; line-height:1.5;">
+          Découvre plus de 20 formations pratiques réunies dans un seul pack pour t'aider à <strong>apprendre, évoluer et développer tes projets personnels ou professionnels</strong>.
         </p>
 
-        <div style="margin-top: 16px;">
-          <h2 class="title-sec" style="font-size: 17px; margin-bottom: 10px;">
-            <span class="emoji">🎯</span> Ce que tu vas découvrir :
+        <div style="margin-top:16px;">
+          <h2 class="title-sec" style="font-size:17px; margin-bottom:10px;">
+            🎯 Ce que tu vas découvrir :
           </h2>
           <ul class="check-list">
             <li>Plus de 20 formations variées.</li>
@@ -103,25 +631,24 @@
       </div>
     </section>
 
-    <!-- SECTION 4 : BOUTON RÉPÉTÉ (PREMIÈRE RELANCE) -->
-    <section style="padding-top: 4px; padding-bottom: 10px;">
+    <!-- SECTION 4 : BOUTON RÉPÉTÉ -->
+    <section style="padding-top:4px; padding-bottom:10px;">
       <a class="btn-main" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
         👉 Accéder au pack immédiatement
       </a>
     </section>
 
-    <!-- SECTION 5 : « AU PROGRAMME » (DOMAINES COMPACTS AVEC ÉMOJIS) -->
+    <!-- SECTION 5 : AU PROGRAMME -->
     <section>
       <div class="head-left">
-        <span class="tag-marker"><span class="emoji">📚</span> AU PROGRAMME</span>
+        <span class="tag-marker">📚 AU PROGRAMME</span>
         <h2 class="title-sec">Le contenu exhaustif des formations</h2>
         <p class="sub-sec">Explorez différents domaines et enrichissez vos compétences à votre rythme.</p>
       </div>
 
       <div class="domains-stack">
-        <!-- 🤖 Intelligence Artificielle & Productivité -->
         <article class="domain-card">
-          <h3><span class="emoji">🤖</span> Intelligence Artificielle & Productivité</h3>
+          <h3>🤖 Intelligence Artificielle &amp; Productivité</h3>
           <ul class="domain-items">
             <li>Automatisation sur ChatGPT</li>
             <li>Optimiser votre flux de travail</li>
@@ -130,9 +657,8 @@
           </ul>
         </article>
 
-        <!-- 💻 Programmation & No-code -->
         <article class="domain-card">
-          <h3><span class="emoji">💻</span> Programmation & No-code</h3>
+          <h3>💻 Programmation &amp; No-code</h3>
           <ul class="domain-items">
             <li>Débuter et apprendre à programmer en Python</li>
             <li>Excel VBA pour débutants</li>
@@ -141,9 +667,8 @@
           </ul>
         </article>
 
-        <!-- 🛍️ E-commerce & Business -->
         <article class="domain-card">
-          <h3><span class="emoji">🛍️</span> E-commerce & Business</h3>
+          <h3>🛍️ E-commerce &amp; Business</h3>
           <ul class="domain-items">
             <li>Importation Chine-Afrique (Alibaba)</li>
             <li>Créer un e-commerce qui cartonne en Dropshipping</li>
@@ -154,9 +679,8 @@
           </ul>
         </article>
 
-        <!-- 📈 Marketing Digital & Vente -->
         <article class="domain-card">
-          <h3><span class="emoji">📈</span> Marketing Digital & Vente</h3>
+          <h3>📈 Marketing Digital &amp; Vente</h3>
           <ul class="domain-items">
             <li>Formation Facebook Ads de débutant à expert (+26 heures)</li>
             <li>Publicité sur les réseaux : créer des campagnes efficaces</li>
@@ -164,9 +688,8 @@
           </ul>
         </article>
 
-        <!-- 🎬 Création Vidéo & Audio -->
         <article class="domain-card">
-          <h3><span class="emoji">🎬</span> Création Vidéo & Audio</h3>
+          <h3>🎬 Création Vidéo &amp; Audio</h3>
           <ul class="domain-items">
             <li>Apprendre le mixage audio</li>
             <li>Formation DaVinci Resolve</li>
@@ -175,9 +698,8 @@
           </ul>
         </article>
 
-        <!-- 💼 Finance & Investissement -->
         <article class="domain-card">
-          <h3><span class="emoji">💼</span> Finance & Investissement</h3>
+          <h3>💼 Finance &amp; Investissement</h3>
           <ul class="domain-items">
             <li>Formation sur l'investissement boursier</li>
             <li>Formation en Trading</li>
@@ -185,9 +707,8 @@
           </ul>
         </article>
 
-        <!-- 🌍 Langues -->
         <article class="domain-card">
-          <h3><span class="emoji">🌍</span> Langues</h3>
+          <h3>🌍 Langues</h3>
           <ul class="domain-items">
             <li>Apprendre l'anglais de A à Z</li>
           </ul>
@@ -195,7 +716,7 @@
       </div>
     </section>
 
-    <!-- SECTION 6 : « POUR QUI » (UNE SEULE CARTE, 3 LIGNES SÉPARÉES PAR UN FILET) -->
+    <!-- SECTION 6 : POUR QUI -->
     <section>
       <div class="head-left">
         <span class="tag-marker">👥 POUR QUI</span>
@@ -204,21 +725,21 @@
 
       <div class="targets-card">
         <div class="target-item">
-          <span class="target-ico emoji">🎓</span>
+          <span class="target-ico">🎓</span>
           <div class="target-text">
             <h3>Étudiants</h3>
             <p>Souhaitant acquérir des compétences complémentaires.</p>
           </div>
         </div>
         <div class="target-item">
-          <span class="target-ico emoji">🚀</span>
+          <span class="target-ico">🚀</span>
           <div class="target-text">
             <h3>Entrepreneurs</h3>
             <p>Souhaitant développer leurs projets.</p>
           </div>
         </div>
         <div class="target-item">
-          <span class="target-ico emoji">💼</span>
+          <span class="target-ico">💼</span>
           <div class="target-text">
             <h3>Freelances</h3>
             <p>Souhaitant élargir leurs compétences.</p>
@@ -227,12 +748,12 @@
       </div>
     </section>
 
-    <!-- SECTION 7 : « POURQUOI CHOISIR CE PACK ? » + « NE LAISSE PAS PASSER CETTE OPPORTUNITÉ » -->
+    <!-- SECTION 7 : POURQUOI CHOISIR CE PACK + NE LAISSE PAS PASSER -->
     <section>
       <div class="card">
-        <div class="head-left" style="margin-bottom: 10px;">
-          <h2 class="title-sec" style="font-size: 18px;">
-            <span class="emoji">✨</span> Pourquoi choisir ce pack ?
+        <div class="head-left" style="margin-bottom:10px;">
+          <h2 class="title-sec" style="font-size:18px;">
+            ✨ Pourquoi choisir ce pack ?
           </h2>
         </div>
 
@@ -243,18 +764,18 @@
           <li>Des connaissances à mettre en pratique selon tes objectifs.</li>
         </ul>
 
-        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);">
-          <p style="font-size: 14.5px; line-height: 1.5; color: var(--ink);">
-            <span class="emoji">🚀</span> <strong>Ne laisse pas passer cette opportunité !</strong> Investis dans tes compétences aujourd’hui pour préparer tes réussites de demain.
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
+          <p style="font-size:14.5px; line-height:1.5; color:var(--ink);">
+            🚀 <strong>Ne laisse pas passer cette opportunité !</strong> Investis dans tes compétences aujourd'hui pour préparer tes réussites de demain.
           </p>
-          <p style="margin-top: 6px; font-size: 14.5px;">
+          <p style="margin-top:6px; font-size:14.5px;">
             <mark class="hl">📲 Commande ton pack dès maintenant et commence ton apprentissage !</mark>
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 8 : CARTE D'OFFRE MI-PAGE (PREMIÈRE OCCASION D'ACHETER À MI-PAGE) -->
+    <!-- SECTION 8 : CARTE OFFRE MI-PAGE -->
     <section>
       <div class="offer-card">
         <h2>🔥 Pack Ultime de 20 Formations</h2>
@@ -262,7 +783,7 @@
 
         <div class="offer-pricing">
           <span class="price-old">15 000 FCFA</span>
-          <span class="offer-now-price"><span class="emoji">🔥</span> 7 500 FCFA</span>
+          <span class="offer-now-price">🔥 7 500 FCFA</span>
           <span class="badge-discount">-50 %</span>
         </div>
 
@@ -272,14 +793,13 @@
       </div>
     </section>
 
-    <!-- SECTION 9 : GARANTIE / « ACHETEZ EN TOUTE TRANQUILLITÉ » -->
+    <!-- SECTION 9 : GARANTIE -->
     <section>
       <div class="guarantee-box">
-        <h3><span class="emoji">🛡️</span> Achetez en toute tranquillité !</h3>
+        <h3>🛡️ Achetez en toute tranquillité !</h3>
         <p class="guarantee-desc">
           Votre satisfaction est notre priorité absolue. Commandez et explorez le pack en toute sérénité grâce à notre engagement qualité et notre accompagnement direct.
         </p>
-
         <ul class="guarantee-list">
           <li>Achat 100 % sécurisé</li>
           <li>Accompagnement garanti</li>
@@ -288,10 +808,10 @@
       </div>
     </section>
 
-    <!-- SECTION 10 : FAQ ACCORDÉON SOBRE -->
+    <!-- SECTION 10 : FAQ -->
     <section>
       <div class="head-left">
-        <span class="tag-marker"><span class="emoji">❓</span> FAQ</span>
+        <span class="tag-marker">❓ FAQ</span>
         <h2 class="title-sec">Questions fréquentes</h2>
       </div>
 
@@ -330,28 +850,28 @@
       </div>
     </section>
 
-    <!-- SECTION 11 : BESOIN D'AIDE AVANT DE COMMANDER ? + ASSISTANCE WHATSAPP -->
+    <!-- SECTION 11 : ASSISTANCE WHATSAPP -->
     <section>
       <div class="support-card">
-        <h2><span class="emoji">💬</span> Besoin d'aide avant de commander ?</h2>
+        <h2>💬 Besoin d'aide avant de commander ?</h2>
         <p>Une question sur le contenu ou sur le paiement ? Notre équipe d'assistance est joignable directement sur WhatsApp.</p>
         <a class="btn-wa-block" data-wa href="https://wa.me/221767327046">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
           <span>Écrire sur WhatsApp (+221 76 732 70 46)</span>
         </a>
       </div>
     </section>
 
-    <!-- SECTION 12 : CARTE FINALE « OBTENEZ LE PACK ULTIME » -->
+    <!-- SECTION 12 : CARTE FINALE -->
     <section id="commander">
       <div class="offer-card">
-        <span class="tag-marker" style="margin-bottom: 8px;">🔥 ACCÈS IMMÉDIAT</span>
+        <span class="tag-marker" style="margin-bottom:8px;">🔥 ACCÈS IMMÉDIAT</span>
         <h2>Obtenez le Pack Ultime de 20 Formations</h2>
-        <p>Investis dans tes compétences aujourd’hui pour préparer tes réussites de demain.</p>
+        <p>Investis dans tes compétences aujourd'hui pour préparer tes réussites de demain.</p>
 
         <div class="offer-pricing">
           <span class="price-old">15 000 FCFA</span>
-          <span class="offer-now-price"><span class="emoji">🔥</span> 7 500 FCFA</span>
+          <span class="offer-now-price">🔥 7 500 FCFA</span>
         </div>
 
         <a class="btn-main" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
@@ -362,14 +882,12 @@
 
   </main>
 
-  <!-- BOUTON WHATSAPP FLOTTANT (BOTTOM: CALC(78PX + SAFE-AREA) POUR NE JAMAIS RECOUVRIR LA BARRE NI DU TEXTE) -->
-  <aside>
-    <a class="wa-float-btn" data-wa href="https://wa.me/221767327046" aria-label="Assistance WhatsApp">
-      <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
-    </a>
-  </aside>
+  <!-- BOUTON WHATSAPP FLOTTANT -->
+  <a class="wa-float-btn" data-wa href="https://wa.me/221767327046" aria-label="Assistance WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
+  </a>
 
-  <!-- BARRE D'ACHAT FIXE EN BAS (BLANCHE, FILET GRIS, PRIX 20PX BLEU, BOUTON 46PX) -->
+  <!-- BARRE D'ACHAT FIXE EN BAS -->
   <aside class="fixed-bar" aria-label="Achat rapide">
     <div class="fixed-bar-inner">
       <div class="fixed-price-wrap">
@@ -384,10 +902,11 @@
 
   <footer>
     <p>© 2026 Pack Ultime de 20 Formations. Tous droits réservés.</p>
-    <p style="margin-top: 4px; font-size: 12px;">Paiement sécurisé Chariow • Contact assistance : +221 76 732 70 46</p>
+    <p style="margin-top:4px; font-size:12px;">Paiement sécurisé Chariow • Contact assistance : +221 76 732 70 46</p>
   </footer>
 
   <!-- Script sécurisé anti-détournement & logique 24h -->
   <script src="assets/js/main.js"></script>
+
 </body>
 </html>

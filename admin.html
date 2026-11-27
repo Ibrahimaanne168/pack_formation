@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord — Pack 20 Formations</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #1D4ED8;
+      --blue-dark: #0B2A66;
+      --blue-soft: #EAF1FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --success: #16A34A;
+      --success-soft: #DCFCE7;
+      --warn: #EA580C;
+      --warn-soft: #FFEDD5;
+      --radius: 12px;
+      --font-head: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.5;
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin-inline: auto;
+      padding: 16px 20px;
+    }
+
+    /* BARRE DU HAUT */
+    .top-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+    }
+    .top-nav-inner {
+      max-width: 980px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-head);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all .15s ease;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1E40AF; }
+    .btn-secondary { background: #F1F5F9; color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover { background: #E2E8F0; }
+    .btn-danger { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
+    .btn-danger:hover { background: #FCA5A5; color: #991B1B; }
+
+    /* BANNIÈRE EXCLUSION APPAREIL */
+    .device-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-block: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .device-banner.is-excluded {
+      background: var(--success-soft);
+      border-color: #86EFAC;
+    }
+    .device-banner.not-excluded {
+      background: var(--warn-soft);
+      border-color: #FDBA74;
+    }
+    .device-info h3 {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .device-info p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* GRILLE DE KPIS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kpi-value {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1.1;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* GRILLES DE DÉTAILS */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 768px) {
+      .details-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* LISTE PAYS */
+    .country-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .country-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .country-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      min-width: 140px;
+    }
+    .country-bar-wrap {
+      flex: 1;
+      margin-inline: 14px;
+      background: #F1F5F9;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .country-bar {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+    .country-count {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue-dark);
+    }
+
+    /* TABLEAU LOG RÉCENT */
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .log-table th {
+      text-align: left;
+      padding: 8px 10px;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--line);
+      background: #F8FAFC;
+    }
+    .log-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .log-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-visit { background: #E0E7FF; color: #3730A3; }
+    .badge-buy { background: #DCFCE7; color: #166534; }
+    .badge-wa { background: #FEF3C7; color: #92400E; }
+
+    /* FORMULAIRE AUTH */
+    .auth-box {
+      max-width: 380px;
+      margin: 80px auto;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.06);
+      text-align: center;
+    }
+    .auth-box h2 {
+      font-family: var(--font-head);
+      color: var(--blue-dark);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .auth-box p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+    .auth-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .auth-input:focus { border-color: var(--blue); }
+
+    /* ALERT NOTICE */
+    .notice {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .notice-info { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; }
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN D'AUTHENTIFICATION -->
+  <div id="authScreen" class="auth-box">
+    <h2>🔐 Espace Administrateur</h2>
+    <p>Entrez votre mot de passe pour consulter le tableau de bord des visites et clics.</p>
+    <form id="authForm" onsubmit="handleLogin(event)">
+      <input type="password" id="adminPassword" class="auth-input" placeholder="Mot de passe admin" required autofocus>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Accéder au tableau de bord</button>
+      <p id="authError" style="color:#DC2626; font-size:12.5px; margin-top:8px; display:none;"></p>
+    </form>
+  </div>
+
+  <!-- TABLEAU DE BORD (Masqué par défaut) -->
+  <div id="dashboardScreen" style="display:none;">
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand">
+          <span>📊</span>
+          <span>Pack 20 Formations — Administration</span>
+        </div>
+        <div class="nav-actions">
+          <a href="/" target="_blank" class="btn btn-secondary">🌐 Voir le site</a>
+          <button onclick="fetchStats()" class="btn btn-secondary">🔄 Actualiser</button>
+          <button onclick="handleLogout()" class="btn btn-secondary">Déconnexion</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- BANNIÈRE D'EXCLUSION D'APPAREIL (FONCTIONNALITÉ CLÉ) -->
+      <div id="deviceBanner" class="device-banner">
+        <div class="device-info">
+          <h3 id="deviceStatusTitle">Statut de votre appareil</h3>
+          <p id="deviceStatusDesc">Chargement du statut...</p>
+        </div>
+        <button id="deviceToggleBtn" onclick="toggleDeviceExclusion()" class="btn">
+          Changer
+        </button>
+      </div>
+
+      <!-- ALERTE SI VERCEL KV N'EST PAS ENCORE BRANCHÉ -->
+      <div id="kvNotice" class="notice notice-info" style="display:none;">
+        <span>ℹ️</span>
+        <div style="flex:1;">
+          <strong>Base de données Vercel KV en attente :</strong>
+          Pour que les statistiques s'accumulent au fil des jours, activez Vercel KV dans votre compte Vercel : <em>Onglet Storage &gt; Create KV</em> (100% gratuit).
+        </div>
+      </div>
+
+      <!-- GRILLE DES KPIS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Visiteurs / Visites</span>
+            <span>👁️</span>
+          </div>
+          <div class="kpi-value" id="kpiVisits">0</div>
+          <div class="kpi-sub" id="kpiVisitsToday">0 aujourd'hui</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Clics Achat (Chariow)</span>
+            <span>🛒</span>
+          </div>
+          <div class="kpi-value" id="kpiBuy">0</div>
+          <div class="kpi-sub" id="kpiBuyToday">0 aujourd'hui</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Clics WhatsApp</span>
+            <span>💬</span>
+          </div>
+          <div class="kpi-value" id="kpiWa">0</div>
+          <div class="kpi-sub" id="kpiWaToday">0 aujourd'hui</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">
+            <span>Taux de clic Achat</span>
+            <span>🎯</span>
+          </div>
+          <div class="kpi-value" id="kpiRate">0%</div>
+          <div class="kpi-sub">Clics Achat ÷ Visites</div>
+        </div>
+      </div>
+
+      <!-- GRILLE DÉTAILLÉE : PAYS & APPAREILS -->
+      <div class="details-grid">
+        <!-- PAYS -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">🌍 Provenance par Pays</h2>
+            <span id="countryTotalBadge" style="font-size:12px; color:var(--muted); font-weight:600;"></span>
+          </div>
+          <div id="countryList" class="country-list">
+            <p style="color:var(--muted); font-size:13.5px;">Aucune visite enregistrée pour l'instant.</p>
+          </div>
+        </div>
+
+        <!-- APPAREILS -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">📱 Appareils</h2>
+          </div>
+          <div id="deviceList" class="country-list">
+            <div class="country-row">
+              <span class="country-name">📱 Mobile</span>
+              <div class="country-bar-wrap"><div id="deviceMobileBar" class="country-bar" style="width:0%;"></div></div>
+              <span class="country-count" id="deviceMobileCount">0</span>
+            </div>
+            <div class="country-row">
+              <span class="country-name">💻 Ordinateur</span>
+              <div class="country-bar-wrap"><div id="deviceDesktopBar" class="country-bar" style="width:0%;"></div></div>
+              <span class="country-count" id="deviceDesktopCount">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DERNIÈRES ACTIVITÉS -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">⚡ 50 Derniers Événements en Direct</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>Heure</th>
+                <th>Événement</th>
+                <th>Pays / Ville</th>
+                <th>Appareil</th>
+              </tr>
+            </thead>
+            <tbody id="recentLogBody">
+              <tr>
+                <td colspan="4" style="text-align:center; color:var(--muted); padding:16px;">
+                  En attente des premières visites...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const COUNTRY_NAMES = {
+      'SN': { name: 'Sénégal', flag: '🇸🇳' },
+      'CI': { name: 'Côte d’Ivoire', flag: '🇨🇮' },
+      'FR': { name: 'France', flag: '🇫🇷' },
+      'ML': { name: 'Mali', flag: '🇲🇱' },
+      'GN': { name: 'Guinée', flag: '🇬🇳' },
+      'CM': { name: 'Cameroun', flag: '🇨🇲' },
+      'BJ': { name: 'Bénin', flag: '🇧🇯' },
+      'TG': { name: 'Togo', flag: '🇹🇬' },
+      'BF': { name: 'Burkina Faso', flag: '🇧🇫' },
+      'GA': { name: 'Gabon', flag: '🇬🇦' },
+      'CD': { name: 'RDC', flag: '🇨🇩' },
+      'CG': { name: 'Congo', flag: '🇨🇬' },
+      'NE': { name: 'Niger', flag: '🇳🇪' },
+      'MA': { name: 'Maroc', flag: '🇲🇦' },
+      'TN': { name: 'Tunisie', flag: '🇹🇳' },
+      'DZ': { name: 'Algérie', flag: '🇩🇿' },
+      'BE': { name: 'Belgique', flag: '🇧🇪' },
+      'CA': { name: 'Canada', flag: '🇨🇦' },
+      'US': { name: 'États-Unis', flag: '🇺🇸' }
+    };
+
+    function getCountryInfo(code) {
+      if (!code) return { name: 'Inconnu', flag: '🌐' };
+      const c = code.toUpperCase();
+      if (COUNTRY_NAMES[c]) return COUNTRY_NAMES[c];
+      // Génération automatique du drapeau Unicode
+      try {
+        const flag = String.fromCodePoint(...c.split('').map(ch => 127397 + ch.charCodeAt()));
+        return { name: c, flag };
+      } catch (e) {
+        return { name: c, flag: '🌐' };
+      }
+    }
+
+    // Gestion de l'exclusion de l'appareil
+    function updateDeviceBanner() {
+      const isExcluded = localStorage.getItem('admin_exclude_device') === 'true';
+      const banner = document.getElementById('deviceBanner');
+      const title = document.getElementById('deviceStatusTitle');
+      const desc = document.getElementById('deviceStatusDesc');
+      const btn = document.getElementById('deviceToggleBtn');
+
+      if (isExcluded) {
+        banner.className = 'device-banner is-excluded';
+        title.innerHTML = '🟢 Cet appareil est <strong>EXCLU</strong> des statistiques';
+        desc.textContent = 'Vos visites et vos clics sur le site ne sont pas comptabilisés. C’est parfait !';
+        btn.textContent = 'Réactiver pour tester';
+        btn.className = 'btn btn-secondary';
+      } else {
+        banner.className = 'device-banner not-excluded';
+        title.innerHTML = '🟠 Cet appareil est <strong>ACTUELLEMENT COMPTABILISÉ</strong>';
+        desc.textContent = 'Si vous visitez le site, vos propres visites et clics seront comptés parmi les clients.';
+        btn.textContent = '🚫 Exclure mon appareil';
+        btn.className = 'btn btn-primary';
+      }
+    }
+
+    function toggleDeviceExclusion() {
+      const current = localStorage.getItem('admin_exclude_device') === 'true';
+      if (current) {
+        localStorage.removeItem('admin_exclude_device');
+      } else {
+        localStorage.setItem('admin_exclude_device', 'true');
+      }
+      updateDeviceBanner();
+    }
+
+    // Connexion
+    async function handleLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPassword').value.trim();
+      sessionStorage.setItem('admin_token', pwd);
+      await fetchStats();
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('admin_token');
+      document.getElementById('dashboardScreen').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'block';
+    }
+
+    // Chargement des données
+    async function fetchStats() {
+      const token = sessionStorage.getItem('admin_token') || 'admin2026';
+      const errEl = document.getElementById('authError');
+      errEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`/api/stats?token=${encodeURIComponent(token)}`);
+        if (res.status === 401) {
+          errEl.textContent = 'Mot de passe incorrect.';
+          errEl.style.display = 'block';
+          return;
+        }
+
+        const data = await res.json();
+
+        // Afficher l'écran dashboard
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+        updateDeviceBanner();
+
+        // Notice KV
+        document.getElementById('kvNotice').style.display = data.configured ? 'none' : 'flex';
+
+        // KPIs
+        const s = data.summary || {};
+        document.getElementById('kpiVisits').textContent = Number(s.total_visits || 0).toLocaleString();
+        document.getElementById('kpiVisitsToday').textContent = `${s.today_visits || 0} aujourd'hui`;
+        
+        document.getElementById('kpiBuy').textContent = Number(s.clicks_buy || 0).toLocaleString();
+        document.getElementById('kpiBuyToday').textContent = `${s.today_clicks_buy || 0} aujourd'hui`;
+
+        document.getElementById('kpiWa').textContent = Number(s.clicks_wa || 0).toLocaleString();
+        document.getElementById('kpiWaToday').textContent = `${s.today_clicks_wa || 0} aujourd'hui`;
+
+        const rate = (s.total_visits > 0) ? ((s.clicks_buy / s.total_visits) * 100).toFixed(1) : 0;
+        document.getElementById('kpiRate').textContent = `${rate}%`;
+
+        // PAYS
+        renderCountries(data.countries || {}, s.total_visits || 1);
+
+        // APPAREILS
+        renderDevices(data.devices || {});
+
+        // JOURNAL
+        renderLog(data.recent || []);
+
+      } catch (err) {
+        errEl.textContent = 'Erreur de connexion au serveur.';
+        errEl.style.display = 'block';
+      }
+    }
+
+    function renderCountries(countries, total) {
+      const container = document.getElementById('countryList');
+      const entries = Object.entries(countries).sort((a, b) => b[1] - a[1]);
+
+      if (entries.length === 0) {
+        container.innerHTML = '<p style="color:var(--muted); font-size:13.5px;">En attente des premières visites...</p>';
+        return;
+      }
+
+      const maxVal = Math.max(...entries.map(e => e[1]), 1);
+      container.innerHTML = entries.map(([code, count]) => {
+        const info = getCountryInfo(code);
+        const percent = Math.round((count / maxVal) * 100);
+        return `
+          <div class="country-row">
+            <span class="country-name">
+              <span style="font-size:18px;">${info.flag}</span>
+              <span>${info.name}</span>
+            </span>
+            <div class="country-bar-wrap">
+              <div class="country-bar" style="width: ${percent}%;"></div>
+            </div>
+            <span class="country-count">${count}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDevices(devices) {
+      const mob = devices.mobile || 0;
+      const desk = devices.desktop || 0;
+      const total = Math.max(mob + desk, 1);
+
+      document.getElementById('deviceMobileCount').textContent = mob;
+      document.getElementById('deviceDesktopCount').textContent = desk;
+
+      document.getElementById('deviceMobileBar').style.width = `${Math.round((mob / total) * 100)}%`;
+      document.getElementById('deviceDesktopBar').style.width = `${Math.round((desk / total) * 100)}%`;
+    }
+
+    function renderLog(recent) {
+      const tbody = document.getElementById('recentLogBody');
+      if (recent.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted); padding:16px;">Aucun événement récent.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = recent.map(item => {
+        const date = new Date(item.time);
+        const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const cInfo = getCountryInfo(item.country);
+        const location = item.city ? `${cInfo.flag} ${cInfo.name} (${item.city})` : `${cInfo.flag} ${cInfo.name}`;
+
+        let badge = '<span class="log-badge badge-visit">Visite page</span>';
+        if (item.event === 'click_buy') badge = '<span class="log-badge badge-buy">🛒 Clic Achat</span>';
+        if (item.event === 'click_wa') badge = '<span class="log-badge badge-wa">💬 Clic WhatsApp</span>';
+
+        return `
+          <tr>
+            <td style="color:var(--muted); white-space:nowrap;">${timeStr}</td>
+            <td>${badge}</td>
+            <td style="font-weight:600;">${location}</td>
+            <td style="color:var(--muted);">${item.device === 'mobile' ? '📱 Mobile' : '💻 PC'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Auto-login si token déjà en mémoire
+    document.addEventListener('DOMContentLoaded', () => {
+      updateDeviceBanner();
+      if (sessionStorage.getItem('admin_token')) {
+        fetchStats();
+      }
+    });
+  </script>
+</body>
+</html>

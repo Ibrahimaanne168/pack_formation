@@ -1,6 +1,7 @@
 /**
  * SÉCURITÉ & LOGIQUE CLIENT - PACK ULTIME 20 FORMATIONS
  * Protection contre le détournement de lien et manipulation DOM
+ * + Télémétrie Analytics (avec exclusion de l'appareil administrateur)
  */
 (function () {
   'use strict';
@@ -13,18 +14,45 @@
     promoDurationHours: 24
   });
 
-  // 2. Sécurisation stricte des boutons d'achat
+  // 2. Module de Télémétrie (Visites & Clics)
+  function trackEvent(eventType) {
+    try {
+      // Si l'administrateur a exclu son appareil, on ne tracke rien du tout !
+      if (localStorage.getItem('admin_exclude_device') === 'true') {
+        return;
+      }
+
+      const payload = JSON.stringify({
+        event: eventType,
+        path: window.location.pathname || '/',
+        referrer: document.referrer || '',
+        device: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop'
+      });
+
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/track', payload);
+      } else {
+        fetch('/api/track', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  // 3. Sécurisation stricte des boutons d'achat & tracking
   function enforceSecureCheckout() {
     const buyButtons = document.querySelectorAll('a[data-buy]');
     buyButtons.forEach(btn => {
-      // Forcer l'URL légitime
       btn.setAttribute('href', TRUSTED_CONFIG.chariowCheckout);
       btn.setAttribute('target', '_blank');
-      // Protection contre le tabnabbing et fuite d'informations
       btn.setAttribute('rel', 'noopener noreferrer');
 
-      // Écouteur d'événement inviolable
       btn.addEventListener('click', function (e) {
+        trackEvent('click_buy');
+
         // Validation stricte du protocole et de l'origine
         if (!this.href.startsWith("https://elhadji.mychariow.shop/")) {
           e.preventDefault();
@@ -34,17 +62,21 @@
     });
   }
 
-  // 3. Sécurisation des liens d'assistance WhatsApp
+  // 4. Sécurisation des liens d'assistance WhatsApp & tracking
   function enforceSecureSupport() {
     const waButtons = document.querySelectorAll('a[data-wa]');
     waButtons.forEach(btn => {
       btn.setAttribute('href', TRUSTED_CONFIG.whatsappUrl);
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
+
+      btn.addEventListener('click', function () {
+        trackEvent('click_wa');
+      });
     });
   }
 
-  // 4. Compte à rebours sécurisé (persistant 24h)
+  // 5. Compte à rebours sécurisé (persistant 24h)
   function initPromoCountdown() {
     const clockEl = document.getElementById('clock');
     if (!clockEl) return;
@@ -59,7 +91,6 @@
         end = parseInt(end, 10);
       }
     } catch (err) {
-      // Secours en cas de navigation privée ou cookies bloqués
       end = Date.now() + (TRUSTED_CONFIG.promoDurationHours * 3600 * 1000);
     }
 
@@ -86,7 +117,7 @@
     setInterval(tick, 1000);
   }
 
-  // 5. Verrouillage du DOM contre les injections ou modifications malveillantes
+  // 6. Verrouillage du DOM contre les injections ou modifications malveillantes
   function observeTampering() {
     if (!window.MutationObserver) return;
 
@@ -112,17 +143,18 @@
   }
 
   // Initialisation dès que le document est prêt
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      enforceSecureCheckout();
-      enforceSecureSupport();
-      initPromoCountdown();
-      observeTampering();
-    });
-  } else {
+  function init() {
     enforceSecureCheckout();
     enforceSecureSupport();
     initPromoCountdown();
     observeTampering();
+    // Enregistrement de la visite de la page
+    trackEvent('visit');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();

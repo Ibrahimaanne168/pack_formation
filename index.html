@@ -10,68 +10,81 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Typographie Sobre : Plus Jakarta Sans (Titres 700-800) & Inter (Texte 400-500) -->
+  <!-- Typographie Référence : Plus Jakarta Sans (Titres 700-800) & Inter (Texte 400-500) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
   
   <!-- Feuilles de style -->
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-  <!-- BANNIÈRE PROMO COMPACTE -->
+  <!-- ZONE 1 : BANDEAU DU HAUT (OFFRE + COMPTE À REBOURS) -->
   <div class="top-promo">
-    <span>⚡ <strong>Offre Spéciale -50%</strong> : 7 500 FCFA au lieu de 15 000 FCFA. Fin dans :</span>
-    <span class="clock-tag" id="clock">23:59:59</span>
+    <div class="top-promo-inner">
+      <span>Offre Spéciale -50 % : 7 500 FCFA au lieu de 15 000 FCFA. Fin dans :</span>
+      <span class="clock-val" id="clock">23:59:59</span>
+    </div>
   </div>
 
   <main class="wrap">
     
-    <!-- 1. EN-TÊTE PRODUIT -->
+    <!-- ZONE 2 : EN-TÊTE PRODUIT (VISUEL + TITRE + PRIX + BOUTON) -->
     <header class="hero-box">
-      <div class="hero-layout">
-        <div>
-          <span class="tag-hero">🚀 Pack Ultime de 20 Formations</span>
-          <h1 class="hero-h1">20 formations pour apprendre, maîtriser de nouveaux outils et <span>développer vos compétences !</span></h1>
-          <p class="hero-desc">
-            Intelligence artificielle, programmation, e-commerce, marketing digital, montage vidéo, finance et développement personnel : découvrez un ensemble de formations pour explorer différents domaines et enrichir vos connaissances.
-          </p>
-          <p class="hero-desc" style="margin-top: 6px;">
-            Que vous souhaitiez apprendre à utiliser ChatGPT, créer votre boutique en ligne, programmer en Python, maîtriser les publicités Facebook ou développer une activité freelance, ce pack rassemble des ressources pour vous accompagner dans votre apprentissage.
-          </p>
+      <!-- Visuel en premier sur mobile -->
+      <div class="hero-pic">
+        <div class="pack-frame">
+          <img src="assets/images/pack-cover.jpg" alt="Pack Ultime de 20 Formations" width="340" height="425" loading="eager">
+        </div>
+      </div>
 
-          <div class="hero-pricing">
-            <span class="now-price">7 500 FCFA</span>
-            <span class="old-price">15 000 FCFA</span>
-            <span class="pill-discount">-50% AUJOURD'HUI</span>
-          </div>
+      <div class="hero-content">
+        <span class="tag-hero">🚀 Pack Ultime de 20 Formations</span>
+        <h1 class="hero-h1">20 formations pour apprendre, maîtriser de nouveaux outils et <mark class="hl">développer vos compétences !</mark></h1>
+        
+        <p class="hero-desc">
+          <strong>Intelligence artificielle, programmation, e-commerce, marketing digital, montage vidéo, finance et développement personnel</strong> : découvrez un ensemble de formations pour explorer différents domaines et enrichir vos connaissances.
+        </p>
+        <p class="hero-desc">
+          Que vous souhaitiez apprendre à utiliser <strong>ChatGPT</strong>, créer votre boutique en ligne, programmer en <strong>Python</strong>, maîtriser les publicités Facebook ou développer une activité freelance, ce pack rassemble des ressources pour vous accompagner dans votre apprentissage.
+        </p>
 
-          <a class="btn-cta" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
-            <span>Accéder au pack immédiatement</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-
-          <div class="hero-trust">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-            </svg>
-            Paiement 100% sécurisé via Chariow (Wave, Orange Money, MTN, Moov & Carte)
-          </div>
+        <!-- Ligne de prix compacte -->
+        <div class="hero-pricing">
+          <span class="old-price">15 000 FCFA</span>
+          <span class="now-price">7 500 FCFA</span>
+          <span class="pill-discount">-50 % AUJOURD'HUI</span>
         </div>
 
-        <div class="hero-pic">
-          <div class="pack-frame">
-            <img src="assets/images/pack-cover.jpg" alt="Pack Ultime de 20 Formations" width="340" height="425" loading="eager">
-          </div>
+        <!-- Bouton CTA principal plein bleu -->
+        <a class="btn-cta" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
+          <span>Accéder au pack immédiatement</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <!-- Mentions et badges de paiement discrets -->
+        <div class="hero-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <span>Paiement 100 % sécurisé via Chariow</span>
+        </div>
+        
+        <div class="pay-badges">
+          <span class="pay-pill">Wave</span>
+          <span class="pay-pill">Orange Money</span>
+          <span class="pay-pill">MTN</span>
+          <span class="pay-pill">Moov</span>
+          <span class="pay-pill">Carte Bancaire</span>
         </div>
       </div>
     </header>
 
-    <!-- 2. AU PROGRAMME DU PACK (7 DOMAINES EXACTS) -->
+    <!-- ZONE 3 : BLOC « AU PROGRAMME » + LES 7 DOMAINES -->
     <section>
-      <div class="head-center">
-        <span class="badge">📚 Au programme du pack</span>
+      <div class="head-left">
+        <span class="tag-marker">📚 AU PROGRAMME DU PACK</span>
         <h2 class="title-sec">Le contenu exhaustif des formations</h2>
         <p class="sub-sec">Explorez différents domaines et enrichissez vos compétences à votre rythme.</p>
       </div>
@@ -80,7 +93,7 @@
         <!-- 01 : IA & PRODUCTIVITÉ -->
         <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">🤖</div>
+            <span class="domain-ico">🤖</span>
             <h3>Intelligence Artificielle & Productivité</h3>
           </div>
           <ul class="domain-list">
@@ -94,7 +107,7 @@
         <!-- 02 : INFORMATIQUE & TECHNOLOGIE -->
         <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">💻</div>
+            <span class="domain-ico">💻</span>
             <h3>Informatique & Technologie</h3>
           </div>
           <ul class="domain-list">
@@ -108,7 +121,7 @@
         <!-- 03 : E-COMMERCE & BUSINESS EN LIGNE -->
         <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">🛒</div>
+            <span class="domain-ico">🛒</span>
             <h3>E-commerce & Business en ligne</h3>
           </div>
           <ul class="domain-list">
@@ -124,7 +137,7 @@
         <!-- 04 : MARKETING DIGITAL & PUBLICITÉ -->
         <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">📢</div>
+            <span class="domain-ico">📢</span>
             <h3>Marketing Digital & Publicité</h3>
           </div>
           <ul class="domain-list">
@@ -137,7 +150,7 @@
         <!-- 05 : CRÉATION AUDIOVISUELLE -->
         <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">🎬</div>
+            <span class="domain-ico">🎬</span>
             <h3>Création Audiovisuelle</h3>
           </div>
           <ul class="domain-list">
@@ -151,7 +164,7 @@
         <!-- 06 : FINANCE & DÉVELOPPEMENT PERSONNEL -->
         <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">💰</div>
+            <span class="domain-ico">💰</span>
             <h3>Finance & Développement Personnel</h3>
           </div>
           <ul class="domain-list">
@@ -162,9 +175,9 @@
         </div>
 
         <!-- 07 : LANGUES -->
-        <div class="card-domain" style="grid-column: 1 / -1;">
+        <div class="card-domain">
           <div class="domain-top">
-            <div class="domain-ico">🌍</div>
+            <span class="domain-ico">🌍</span>
             <h3>Langues</h3>
           </div>
           <ul class="domain-list">
@@ -174,193 +187,219 @@
       </div>
     </section>
 
-    <!-- 3. CE QUE VOUS POURREZ DÉVELOPPER -->
+    <!-- ZONE 5 : « CE QUE VOUS POURREZ DÉVELOPPER » (LISTE VERTICALE À COCHES BLEUES) -->
     <section>
-      <div class="head-center">
-        <span class="badge">🎯 Ce que vous pourrez développer</span>
+      <div class="head-left">
+        <span class="tag-marker">🎯 CE QUE VOUS POURREZ DÉVELOPPER</span>
         <h2 class="title-sec">Des compétences concrètes et immédiatement applicables</h2>
       </div>
 
-      <div class="grid-benefits">
-        <div class="card-benefit">
-          <span class="check-circle">🤖</span>
-          <span>Découvrir les possibilités de l'intelligence artificielle et automatiser certaines tâches.</span>
+      <div class="list-benefits">
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Découvrir les possibilités de l'intelligence artificielle</strong> et automatiser certaines tâches.</span>
         </div>
-        <div class="card-benefit">
-          <span class="check-circle">💻</span>
-          <span>Acquérir des bases en programmation et maîtriser différents outils informatiques.</span>
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Acquérir des bases en programmation</strong> et maîtriser différents outils informatiques.</span>
         </div>
-        <div class="card-benefit">
-          <span class="check-circle">🛍️</span>
-          <span>Apprendre les bases de la création et de la gestion d'une activité e-commerce.</span>
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Apprendre les bases de la création</strong> et de la gestion d'une activité e-commerce.</span>
         </div>
-        <div class="card-benefit">
-          <span class="check-circle">📈</span>
-          <span>Comprendre la publicité digitale et les outils d'analyse.</span>
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Comprendre la publicité digitale</strong> et les outils d'analyse de données.</span>
         </div>
-        <div class="card-benefit">
-          <span class="check-circle">🎥</span>
-          <span>Développer vos compétences en montage vidéo et production audio.</span>
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Développer vos compétences en montage vidéo</strong> et production audio.</span>
         </div>
-        <div class="card-benefit">
-          <span class="check-circle">💼</span>
-          <span>Explorer le freelancing et différentes opportunités du numérique.</span>
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Explorer le freelancing</strong> et différentes opportunités rémunératrices du numérique.</span>
         </div>
-        <div class="card-benefit">
-          <span class="check-circle">🌍</span>
-          <span>Améliorer vos connaissances en anglais, finance et communication.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. POUR QUI EST CE PACK ? (VOS VRAIS PROFILS) -->
-    <section>
-      <div class="head-center">
-        <span class="badge">👥 Public concerné</span>
-        <h2 class="title-sec">Pour qui est ce pack ?</h2>
-      </div>
-
-      <div class="grid-targets">
-        <div class="card-target">
-          <div class="target-ico">🎓</div>
-          <h3>Étudiants</h3>
-          <p>Souhaitant acquérir des compétences complémentaires.</p>
-        </div>
-        <div class="card-target">
-          <div class="target-ico">🌟</div>
-          <h3>Débutants</h3>
-          <p>Souhaitant découvrir de nouveaux domaines.</p>
-        </div>
-        <div class="card-target">
-          <div class="target-ico">🚀</div>
-          <h3>Entrepreneurs</h3>
-          <p>Souhaitant développer leurs projets.</p>
-        </div>
-        <div class="card-target">
-          <div class="target-ico">💼</div>
-          <h3>Freelances</h3>
-          <p>Souhaitant élargir leurs compétences.</p>
-        </div>
-        <div class="card-target" style="grid-column: 1 / -1;">
-          <div class="target-ico">💡</div>
-          <h3>Curieux & Passionnés</h3>
-          <p>Toute personne intéressée par le numérique et l'apprentissage.</p>
+        <div class="item-benefit">
+          <span class="check-ico">✔</span>
+          <span><strong>Améliorer vos connaissances</strong> en anglais, finance et communication.</span>
         </div>
       </div>
     </section>
 
-    <!-- 5. UN PACK, DE NOMBREUSES POSSIBILITÉS (SYNTHÈSE COMMERCIALE) -->
+    <!-- ZONE 4 : « POUR QUI EST CE PACK ? » (UNE CARTE BLANCHE AVEC SÉPARATEURS FINS) -->
     <section>
-      <div class="wrap-narrow">
-        <div class="card-final" style="background: #FFFFFF; border: 1px solid var(--border); text-align: left; padding: 18px 16px;">
-          <span class="tag-hero" style="margin-bottom: 6px;">🔥 Un pack, de nombreuses possibilités !</span>
-          <p style="color: var(--ink); font-size: 0.95rem; line-height: 1.5; margin-top: 4px;">
-            Ne vous limitez pas à un seul domaine. Explorez de nouvelles compétences, découvrez des outils et avancez progressivement vers vos objectifs.
-          </p>
-          <div style="background: var(--highlight-yellow); padding: 8px 12px; border-radius: 6px; margin-top: 10px; font-weight: 700; color: var(--blue-dark); font-size: 0.92rem;">
-            Le Pack Ultime de 20 Formations : apprenez davantage, développez vos compétences et donnez vie à vos projets !
+      <div class="head-left">
+        <span class="tag-marker">👥 POUR QUI EST CE PACK ?</span>
+        <h2 class="title-sec">Un accompagnement adapté à chaque profil</h2>
+      </div>
+
+      <div class="card-targets-list">
+        <div class="target-row">
+          <span class="target-symbol">🎓</span>
+          <div class="target-text">
+            <h3>Étudiants</h3>
+            <p>Souhaitant acquérir des compétences complémentaires.</p>
+          </div>
+        </div>
+        <div class="target-row">
+          <span class="target-symbol">🌟</span>
+          <div class="target-text">
+            <h3>Débutants</h3>
+            <p>Souhaitant découvrir de nouveaux domaines.</p>
+          </div>
+        </div>
+        <div class="target-row">
+          <span class="target-symbol">🚀</span>
+          <div class="target-text">
+            <h3>Entrepreneurs</h3>
+            <p>Souhaitant développer leurs projets.</p>
+          </div>
+        </div>
+        <div class="target-row">
+          <span class="target-symbol">💼</span>
+          <div class="target-text">
+            <h3>Freelances</h3>
+            <p>Souhaitant élargir leurs compétences.</p>
+          </div>
+        </div>
+        <div class="target-row">
+          <span class="target-symbol">💡</span>
+          <div class="target-text">
+            <h3>Curieux & Passionnés</h3>
+            <p>Toute personne intéressée par le numérique et l'apprentissage.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. SATISFAIT OU REMBOURSÉ (GARANTIE & CONFIANCE) -->
+    <!-- ZONE COMMERCIALE : UN PACK, DE NOMBREUSES POSSIBILITÉS -->
     <section>
-      <div class="wrap-narrow">
-        <div class="card-guarantee">
-          <div class="shield-badge">
+      <div class="callout-box">
+        <span class="tag-marker">🔥 UN PACK, DE NOMBREUSES POSSIBILITÉS !</span>
+        <p class="callout-desc">
+          Ne vous limitez pas à un seul domaine. <strong>Explorez de nouvelles compétences, découvrez des outils</strong> et avancez progressivement vers vos objectifs.
+        </p>
+        <div class="callout-quote">
+          <mark class="hl">« Le Pack Ultime de 20 Formations : apprenez davantage, développez vos compétences et donnez vie à vos projets ! »</mark>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE 6 : BLOC SATISFACTION / GARANTIE (BEIGE CRÈME #FFF8E1, BORDURE DORÉE, 3 COCHES) -->
+    <section>
+      <div class="card-guarantee">
+        <div class="guarantee-header">
+          <span class="shield-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
               <path d="M9 12l2 2 4-4"/>
             </svg>
-          </div>
+          </span>
           <h3>Achetez en toute tranquillité !</h3>
-          <p>
-            Votre satisfaction est notre priorité absolue. Commandez et explorez le pack en toute sérénité grâce à notre engagement qualité et notre accompagnement direct.
-          </p>
-          <div class="guarantee-points">
-            <span>🛡️ Achat 100% sécurisé</span>
-            <span>💚 Accompagnement garanti</span>
-            <span>🔄 Assistance réactive</span>
+        </div>
+        
+        <p class="guarantee-text">
+          Votre satisfaction est notre priorité absolue. Commandez et explorez le pack en toute sérénité grâce à notre engagement qualité et notre accompagnement direct.
+        </p>
+        
+        <div class="guarantee-checklist">
+          <div class="guarantee-item">
+            <span class="check-ico">✔</span>
+            <span>Achat 100 % sécurisé</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="check-ico">✔</span>
+            <span>Accompagnement garanti</span>
+          </div>
+          <div class="guarantee-item">
+            <span class="check-ico">✔</span>
+            <span>Assistance réactive</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. FAQ EXPRESS -->
+    <!-- ZONE 7 : FAQ (LIGNES DÉPLIABLES FOND BLEU CLAIR #EAF1FF, BORDURE FINE) -->
     <section>
-      <div class="wrap-narrow">
-        <div class="head-center">
-          <span class="badge">FAQ</span>
-          <h2 class="title-sec">Questions fréquentes</h2>
-        </div>
+      <div class="head-left">
+        <span class="tag-marker">❓ FAQ</span>
+        <h2 class="title-sec">Questions fréquentes</h2>
+      </div>
 
-        <div class="faq-list">
-          <details>
-            <summary>Comment j'accède aux cours après le paiement ?</summary>
-            <p>Dès validation de votre achat sur Chariow, vous recevez immédiatement vos accès complets par e-mail et à l'écran.</p>
-          </details>
+      <div class="faq-list">
+        <details>
+          <summary>
+            <span>Comment j'accède aux cours après le paiement ?</span>
+            <span class="faq-toggle">+</span>
+          </summary>
+          <p>Dès validation de votre achat sur Chariow, vous recevez immédiatement vos accès complets par e-mail et à l'écran.</p>
+        </details>
 
-          <details>
-            <summary>Faut-il des compétences techniques pour débuter ?</summary>
-            <p>Non, aucun prérequis. Toutes les formations sont conçues pour être suivies pas à pas, même si vous partez de zéro.</p>
-          </details>
+        <details>
+          <summary>
+            <span>Faut-il des compétences techniques pour débuter ?</span>
+            <span class="faq-toggle">+</span>
+          </summary>
+          <p>Non, aucun prérequis. Toutes les formations sont conçues pour être suivies pas à pas, même si vous partez de zéro.</p>
+        </details>
 
-          <details>
-            <summary>Puis-je regarder les cours sur mon smartphone ?</summary>
-            <p>Oui, les formations sont parfaitement accessibles sur mobile, tablette et ordinateur à tout moment.</p>
-          </details>
+        <details>
+          <summary>
+            <span>Puis-je regarder les cours sur mon smartphone ?</span>
+            <span class="faq-toggle">+</span>
+          </summary>
+          <p>Oui, les formations sont parfaitement accessibles sur mobile, tablette et ordinateur à tout moment.</p>
+        </details>
 
-          <details>
-            <summary>Quels moyens de paiement sont acceptés ?</summary>
-            <p>Tous les paiements Mobile Money (Wave, Orange Money, MTN, Moov) et cartes bancaires proposés de façon sécurisée sur Chariow.</p>
-          </details>
-        </div>
+        <details>
+          <summary>
+            <span>Quels moyens de paiement sont acceptés ?</span>
+            <span class="faq-toggle">+</span>
+          </summary>
+          <p>Tous les paiements Mobile Money (Wave, Orange Money, MTN, Moov) et cartes bancaires proposés de façon sécurisée sur Chariow.</p>
+        </details>
       </div>
     </section>
 
-    <!-- 8. ASSISTANCE WHATSAPP -->
+    <!-- ZONE 10 : ASSISTANCE WHATSAPP -->
     <section>
-      <div class="wrap-narrow">
-        <div class="support-box">
-          <h3>Besoin d'aide avant de commander ?</h3>
-          <p>Une question sur le contenu ou sur le paiement ? Notre équipe d'assistance est joignable directement sur WhatsApp.</p>
-          <a class="btn-wa-inline" data-wa href="https://wa.me/221767327046">
-            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
-            <span>Écrire sur WhatsApp (+221 76 732 70 46)</span>
-          </a>
-        </div>
+      <div class="support-box">
+        <h3>Besoin d'aide avant de commander ?</h3>
+        <p>Une question sur le contenu ou sur le paiement ? Notre équipe d'assistance est joignable directement sur WhatsApp.</p>
+        <a class="btn-wa-inline" data-wa href="https://wa.me/221767327046">
+          <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
+          <span>Écrire sur WhatsApp (+221 76 732 70 46)</span>
+        </a>
       </div>
     </section>
 
-    <!-- 9. CARTE D'ACTION FINALE -->
+    <!-- ZONE 8 : CARTE FINALE « OBTENEZ LE PACK ULTIME » -->
     <section id="commander">
-      <div class="wrap-narrow">
-        <div class="card-final">
-          <h2>Obtenez le Pack Ultime de 20 Formations</h2>
-          <p style="color: var(--ink-muted); margin-top: 6px;">Apprenez davantage, développez vos compétences et donnez vie à vos projets !</p>
+      <div class="card-final">
+        <span class="badge-offer">Offre d'accès immédiat</span>
+        <h2>Obtenez le Pack Ultime de 20 Formations</h2>
+        <p class="final-sub">Apprenez davantage, développez vos compétences et donnez vie à vos projets !</p>
 
-          <div class="hero-pricing" style="justify-content: center; margin-top: 14px;">
-            <span class="now-price">7 500 FCFA</span>
-            <span class="old-price">15 000 FCFA</span>
-          </div>
-
-          <a class="btn-cta" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp" style="margin-top: 18px; margin-inline: auto;">
-            <span>Acheter maintenant sur Chariow</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+        <div class="final-pricing">
+          <span class="old-price">15 000 FCFA</span>
+          <span class="now-price">7 500 FCFA</span>
         </div>
+
+        <a class="btn-cta" data-buy href="https://elhadji.mychariow.shop/prd_30xbv0zp">
+          <span>Acheter maintenant sur Chariow</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </section>
 
   </main>
 
-  <!-- BOUTON WHATSAPP FLOTTANT DISCRET -->
+  <!-- ZONE 10 : BOUTON WHATSAPP FLOTTANT (44px, 12px AU-DESSUS DE LA BARRE FIXE) -->
   <a class="wa-float" data-wa href="https://wa.me/221767327046" aria-label="Support WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.7c.974.57 2.083.87 3.22.87h.005c3.179 0 5.766-2.587 5.767-5.768.001-1.542-.599-2.991-1.688-4.081-1.09-1.09-2.54-1.689-4.084-1.689zm0-2.172c4.418 0 8 3.582 8 8 0 1.764-.57 3.398-1.54 4.729l1.509 5.511-5.641-1.48c-1.306.879-2.87 1.39-4.549 1.39-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
   </a>
 
-  <!-- BARRE D'ACHAT FIXE FLOTTANTE -->
+  <!-- ZONE 9 : BARRE D'ACHAT FIXE EN BAS (BLANCHE, FILET GRIS, PRIX GAUCHE, BOUTON BLEU COMPACT) -->
   <div class="fixed-bar">
     <div class="fixed-bar-inner">
       <div class="fixed-price">
@@ -373,6 +412,7 @@
 
   <footer>
     <p>© 2026 Pack Ultime de 20 Formations. Tous droits réservés.</p>
+    <p style="margin-top: 4px;">Paiement sécurisé Chariow • Contact : +221 76 732 70 46</p>
   </footer>
 
   <!-- Script sécurisé -->

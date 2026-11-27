@@ -19,7 +19,7 @@
   --cream-line: #F1D28A;
   --wa:         #25D366;
   --radius:     14px;
-  --shadow:     0 1px 2px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.07);
+  --shadow:     0 1px 3px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.05);
   --font-head:  "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body:  "Inter", system-ui, -apple-system, sans-serif;
 }
@@ -34,7 +34,7 @@ body {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.55;
-  padding-bottom: 24px;
+  padding-bottom: 30px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -97,7 +97,7 @@ section { padding-block: 14px; }
   width: 100%;
   background: var(--blue-dark);
   color: #fff;
-  padding: 7px 12px;
+  padding: 8px 12px;
   text-align: center;
   box-shadow: 0 1px 4px rgba(0,0,0,.14);
 }
@@ -125,7 +125,7 @@ section { padding-block: 14px; }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px;
+  padding: 16px;
   box-shadow: var(--shadow);
 }
 
@@ -145,30 +145,28 @@ section { padding-block: 14px; }
   object-fit: cover;
 }
 
-/* ---- LIGNE DE PRIX ---- */
-/* Passe à la ligne sur très petits écrans, pas de débordement */
+/* ---- LIGNE DE PRIX (ANTI-DÉBORDEMENT) ---- */
 .pricing-line {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;       /* wrap au lieu de nowrap pour éviter débordement */
-  margin-block: 10px;
-}
-.price-now {
-  font-family: var(--font-head);
-  font-size: 26px;       /* réduit pour tenir dans le cadre */
-  font-weight: 800;
-  color: var(--blue);
-  line-height: 1;
-  white-space: nowrap;
-  order: 1;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block: 10px 12px;
+  max-width: 100%;
 }
 .price-old {
   font-size: 14px;
   color: var(--muted);
   text-decoration: line-through;
   white-space: nowrap;
-  order: 0;
+}
+.price-now {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  white-space: nowrap;
 }
 .badge-discount {
   background: var(--gold);
@@ -178,22 +176,21 @@ section { padding-block: 14px; }
   padding: 3px 8px;
   border-radius: 999px;
   white-space: nowrap;
-  flex-shrink: 0;
-  order: 2;
+  display: inline-block;
 }
 
-/* Bloc prix dans les offer-card : centré, empilé si besoin */
+/* Bloc prix dans les offer-card */
 .offer-pricing {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   margin-block: 12px;
   flex-wrap: wrap;
 }
 .offer-now-price {
   font-family: var(--font-head);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--blue);
   line-height: 1;
@@ -271,25 +268,48 @@ section { padding-block: 14px; }
   justify-content: center;
 }
 
-/* ---- POUR QUI ---- */
-.targets-card {
+/* ---- SECTION « POUR QUI » (CARTES ÉLÉGANTES & POLIES) ---- */
+.targets-grid {
+  display: grid;
+  gap: 10px;
+}
+.target-card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.target-item {
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  gap: 14px;
 }
-.target-item:last-child { border-bottom: none; }
-.target-ico { font-size: 20px; line-height: 1.2; flex-shrink: 0; }
-.target-text h3 { font-size: 15px; font-weight: 700; color: var(--blue-dark); margin-bottom: 2px; }
-.target-text p  { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.target-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.target-content {
+  flex: 1;
+  min-width: 0;
+}
+.target-content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  margin-bottom: 2px;
+}
+.target-content p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
 
 /* ---- CARTE OFFRE ---- */
 .offer-card {

@@ -1,32 +1,33 @@
 /* ==========================================================================
-   DESIGN SYSTEM RESPONSIVE COMPACT & ÉPURÉ (MOBILE & DESKTOP)
+   STYLE VISUEL PRO, SOBRE & ORIENTÉ CONVERSION (PALETTE BLEUE UNIE)
+   Zéro dégradé, zéro violet, zéro glow, densité compacte, typographie nette.
    ========================================================================== */
+
 :root {
-  --bg: #FAFBFC;
+  /* Palette de couleurs */
+  --bg: #F8FAFC;
   --surface: #FFFFFF;
-  --ink: #0B0F19;
-  --ink-muted: #4B5565;
-  --ink-light: #697586;
-  --border: #E3E8EF;
-  --border-subtle: #EEF2F6;
+  --ink: #1F2937;
+  --ink-muted: #4B5563;
+  --ink-light: #6B7280;
+  --border: #E5E7EB;
+  --border-blue: #DBEAFE;
   
-  --cyan: #00C6FF;
-  --cyan-deep: #0072FF;
-  --cyan-soft: #F0F9FF;
-  --violet: #6366F1;
-  --violet-dark: #4338CA;
-  --violet-soft: #EEF2FF;
+  /* Bleu unique & sobre */
+  --blue-primary: #1D4ED8;       /* Bleu franc pour boutons, prix, accents */
+  --blue-primary-hover: #1E40AF; /* Hover bouton */
+  --blue-dark: #0F2A5C;          /* Bleu foncé pour bandeau haut & titres */
+  --blue-soft: #EEF4FF;          /* Fond encadrés légers */
+  --highlight-yellow: #FFE97A;   /* Surlignage jaune pâle pour phrases clés */
   
-  --btn-grad: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
-  --btn-glow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
-  --ok: #10B981;
+  /* Utilitaires */
+  --ok: #059669;
   --wa: #25D366;
+  --wa-hover: #1EBE5D;
   
-  --shadow-card: 0 2px 12px -2px rgba(15, 23, 42, 0.05);
-  --shadow-hover: 0 8px 20px -3px rgba(15, 23, 42, 0.08);
-  
-  --font-title: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typographie */
+  --font-title: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -43,110 +44,82 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.5;
-  padding-bottom: 76px;
+  padding-bottom: 80px; /* Dégagement barre fixe */
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
-  max-width: 1000px;
-  height: 450px;
-  background: radial-gradient(50% 50% at 50% 0%, rgba(99, 102, 241, 0.1) 0%, rgba(0, 198, 255, 0.06) 50%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 h1, h2, h3, h4 {
   font-family: var(--font-title);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  color: var(--blue-dark);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  font-weight: 700;
 }
 
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 
-.wrap {
-  max-width: 960px;
+/* Conteneurs resserrés (max 720px) */
+.wrap, .wrap-narrow {
+  max-width: 720px;
   margin-inline: auto;
-  padding-inline: 14px;
+  padding-inline: 16px;
   position: relative;
-  z-index: 1;
-}
-
-.wrap-narrow {
-  max-width: 640px;
-  margin-inline: auto;
-  padding-inline: 14px;
-  position: relative;
-  z-index: 1;
 }
 
 section {
-  padding-block: 28px;
+  padding-block: 22px;
 }
 
-@media (min-width: 768px) {
-  body {
-    font-size: 15.5px;
-    padding-bottom: 84px;
-  }
-  .wrap, .wrap-narrow {
-    padding-inline: 20px;
-  }
+@media (min-width: 640px) {
   section {
-    padding-block: 44px;
+    padding-block: 28px;
   }
 }
 
 .head-center {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--violet);
-  background: var(--violet-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  background: var(--blue-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border-blue);
 }
 
 .title-sec {
-  font-size: clamp(1.3rem, 3.2vw, 1.85rem);
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 20px;
+  color: var(--blue-dark);
 }
 
 .sub-sec {
-  color: var(--ink-muted);
+  color: var(--ink-light);
   font-size: 0.9rem;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
-/* Barre Promo Sticky Compacte */
+/* 1. BANDEAU HAUT COMPACT (~36px) */
 .top-promo {
-  background: var(--ink);
+  background: var(--blue-dark);
   color: #FFFFFF;
   text-align: center;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 500;
   padding: 8px 12px;
+  min-height: 36px;
   position: sticky;
   top: 0;
   z-index: 60;
@@ -158,11 +131,13 @@ section {
 }
 
 .top-promo strong {
-  color: #FCD34D;
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 .clock-tag {
-  background: rgba(255, 255, 255, 0.16);
+  background: #1E3A8A;
+  color: var(--highlight-yellow);
   font-family: monospace;
   padding: 2px 6px;
   border-radius: 4px;
@@ -170,68 +145,71 @@ section {
   font-weight: 700;
 }
 
-/* Hero Compact */
+/* 2. HERO COMPACT & NET */
 .hero-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px 14px;
-  box-shadow: var(--shadow-card);
+  border-radius: 12px;
+  padding: 16px;
   margin-top: 10px;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 640px) {
   .hero-box {
-    padding: 34px 32px;
+    padding: 20px;
     margin-top: 14px;
-    border-radius: 22px;
   }
 }
 
 .hero-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
   align-items: center;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 580px) {
   .hero-layout {
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 32px;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 20px;
   }
 }
 
 .tag-hero {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--cyan-deep);
-  background: var(--cyan-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
+  font-weight: 600;
+  color: var(--blue-primary);
+  background: var(--blue-soft);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-blue);
   margin-bottom: 8px;
 }
 
 .hero-h1 {
-  font-size: clamp(1.5rem, 4vw, 2.3rem);
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 24px;
+  color: var(--blue-dark);
+}
+
+@media (min-width: 640px) {
+  .hero-h1 {
+    font-size: 26px;
+  }
 }
 
 .hero-h1 span {
-  background: linear-gradient(135deg, #4F46E5, #00C6FF);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--blue-primary);
+  background: none;
+  -webkit-text-fill-color: initial;
 }
 
 .hero-desc {
   color: var(--ink-muted);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   margin-top: 8px;
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .hero-pricing {
@@ -243,50 +221,52 @@ section {
 
 .now-price {
   font-family: var(--font-title);
-  font-size: 1.85rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  color: #4F46E5;
+  color: var(--blue-primary);
   line-height: 1;
 }
 
 .old-price {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--ink-light);
   text-decoration: line-through;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .pill-discount {
-  background: #FEF3C7;
-  color: #92400E;
+  background: var(--highlight-yellow);
+  color: #78350F;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
+/* Bouton plat, sobre, hauteur 44-48px */
 .btn-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--btn-grad);
+  background: var(--blue-primary);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-size: 0.98rem;
-  font-weight: 700;
-  padding: 13px 22px;
-  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 8px;
   margin-top: 14px;
-  box-shadow: var(--btn-glow);
-  transition: all 0.2s ease;
   width: 100%;
-  max-width: 360px;
+  max-width: 320px;
   cursor: pointer;
+  border: none;
+  transition: background 0.15s ease;
 }
 
 .btn-cta:hover {
-  transform: translateY(-2px);
+  background: var(--blue-primary-hover);
 }
 
 .btn-cta svg {
@@ -317,17 +297,11 @@ section {
 
 .pack-frame {
   width: 100%;
-  max-width: 240px;
-  border-radius: 14px;
+  max-width: 220px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 10px 24px -6px rgba(0, 198, 255, 0.3);
-  border: 2px solid #FFFFFF;
-}
-
-@media (min-width: 860px) {
-  .pack-frame {
-    max-width: 290px;
-  }
+  border: 1px solid var(--border);
+  box-shadow: none;
 }
 
 .pack-frame img {
@@ -336,64 +310,58 @@ section {
   display: block;
 }
 
-/* Grille Domaines */
+/* 3. GRILLE DOMAINES (CARTES PLATES 10-12px) */
 .grid-domains {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
 }
 
-@media (min-width: 580px) {
+@media (min-width: 540px) {
   .grid-domains {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 880px) {
-  .grid-domains {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .card-domain {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 14px;
-  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: none;
 }
 
 .domain-top {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .domain-ico {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--violet-soft);
-  color: #4F46E5;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--blue-primary);
   display: grid;
   place-items: center;
-  font-size: 1.15rem;
+  font-size: 1rem;
   flex: none;
 }
 
 .card-domain h3 {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--blue-dark);
 }
 
 .domain-list {
   list-style: none;
   display: grid;
-  gap: 5px;
+  gap: 4px;
   color: var(--ink-muted);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .domain-list li {
@@ -404,65 +372,58 @@ section {
 
 .domain-list li::before {
   content: "•";
-  color: #00C6FF;
-  font-size: 1.1rem;
+  color: var(--blue-primary);
+  font-size: 1rem;
   line-height: 1;
 }
 
-/* Grille Cibles */
+/* 4. GRILLE PROFILS (À QUI S'ADRESSE CE PACK) */
 .grid-targets {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
-@media (min-width: 800px) {
-  .grid-targets {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 .card-target {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 12px;
-  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+  padding: 12px;
   text-align: center;
 }
 
 .target-ico {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: var(--cyan-soft);
+  background: var(--blue-soft);
   display: grid;
   place-items: center;
-  font-size: 1.15rem;
-  margin: 0 auto 8px;
+  font-size: 1rem;
+  margin: 0 auto 6px;
 }
 
 .card-target h3 {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 4px;
+  color: var(--blue-dark);
+  margin-bottom: 3px;
 }
 
 .card-target p {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
   line-height: 1.35;
 }
 
-/* Avantages */
+/* 5. AVANTAGES (LISTE SIMPLE, COCHES BLEUES) */
 .grid-benefits {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 540px) {
   .grid-benefits {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -471,70 +432,69 @@ section {
 .card-benefit {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 8px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  box-shadow: var(--shadow-card);
+  gap: 8px;
 }
 
 .check-circle {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: #D1FAE5;
-  color: #059669;
+  background: var(--blue-soft);
+  color: var(--blue-primary);
   display: grid;
   place-items: center;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   flex: none;
 }
 
 .card-benefit span {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--ink);
 }
 
-/* Garantie */
+/* 6. ENCADRÉ GARANTIE (FOND BLEU TRÈS CLAIR, RAYON 10px) */
 .card-guarantee {
-  background: linear-gradient(135deg, #EEF2FF 0%, #F0F9FF 100%);
-  border: 1px solid rgba(99, 102, 241, 0.22);
-  border-radius: 16px;
-  padding: 20px 16px;
+  background: var(--blue-soft);
+  border: 1px solid var(--border-blue);
+  border-radius: 10px;
+  padding: 18px 16px;
   text-align: center;
 }
 
 .shield-badge {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: #FFFFFF;
-  color: #4F46E5;
+  color: var(--blue-primary);
   display: grid;
   place-items: center;
-  margin: 0 auto 10px;
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.12);
+  margin: 0 auto 8px;
+  border: 1px solid var(--border-blue);
 }
 
 .shield-badge svg {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 .card-guarantee h3 {
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blue-dark);
 }
 
 .card-guarantee p {
   color: var(--ink-muted);
-  font-size: 0.88rem;
-  margin-top: 6px;
-  max-width: 500px;
+  font-size: 0.86rem;
+  margin-top: 5px;
+  max-width: 480px;
   margin-inline: auto;
 }
 
@@ -543,23 +503,23 @@ section {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 14px;
-  font-size: 0.8rem;
+  margin-top: 12px;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink);
 }
 
 .guarantee-points span {
   background: #FFFFFF;
-  padding: 5px 10px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  border: 1px solid var(--border-subtle);
+  gap: 4px;
+  border: 1px solid var(--border-blue);
 }
 
-/* FAQ */
+/* 7. FAQ ACCORDÉON SOBRE */
 .faq-list {
   display: grid;
   gap: 8px;
@@ -568,14 +528,15 @@ section {
 details {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 8px;
+  padding: 11px 14px;
 }
 
 summary {
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  color: var(--ink);
   list-style: none;
   display: flex;
   justify-content: space-between;
@@ -587,8 +548,8 @@ summary::-webkit-details-marker { display: none; }
 
 summary::after {
   content: "+";
-  color: #4F46E5;
-  font-size: 1.3rem;
+  color: var(--blue-primary);
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1;
 }
@@ -600,30 +561,29 @@ details[open] summary::after {
 details p {
   color: var(--ink-muted);
   margin-top: 8px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   line-height: 1.45;
 }
 
-/* Support WhatsApp */
+/* 8. ASSISTANCE WHATSAPP SOBRE */
 .support-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px 14px;
+  border-radius: 10px;
+  padding: 18px 16px;
   text-align: center;
-  box-shadow: var(--shadow-card);
 }
 
 .support-box h3 {
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blue-dark);
 }
 
 .support-box p {
   color: var(--ink-muted);
-  font-size: 0.88rem;
-  margin-top: 6px;
+  font-size: 0.85rem;
+  margin-top: 4px;
   max-width: 440px;
   margin-inline: auto;
 }
@@ -633,59 +593,59 @@ details p {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #25D366;
+  background: var(--wa);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 10px 18px;
-  border-radius: 10px;
-  margin-top: 14px;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  font-weight: 600;
+  font-size: 0.88rem;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  margin-top: 12px;
+  transition: background 0.15s ease;
+}
+
+.btn-wa-inline:hover {
+  background: var(--wa-hover);
 }
 
 .btn-wa-inline svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: currentColor;
 }
 
-/* Carte finale */
+/* 9. CARTE FINALE */
 .card-final {
   background: var(--surface);
-  border: 2px solid #6366F1;
-  border-radius: 18px;
-  padding: 24px 16px;
+  border: 1px solid var(--border-blue);
+  border-radius: 12px;
+  padding: 22px 16px;
   text-align: center;
-  box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.12);
 }
 
 .card-final h2 {
-  font-size: clamp(1.4rem, 3.5vw, 1.85rem);
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 20px;
+  color: var(--blue-dark);
 }
 
-/* Barre d'achat flottante & WhatsApp */
+/* 10. BARRE FIXE EN BAS (FOND BLANC, FILET FIN, COMPACTE) */
 .fixed-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #FFFFFF;
   border-top: 1px solid var(--border);
-  padding: 10px 14px max(10px, env(safe-area-inset-bottom, 10px)) 14px;
+  padding: 8px 14px max(8px, env(safe-area-inset-bottom, 8px)) 14px;
   display: flex;
   justify-content: center;
-  box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.05);
 }
 
 .fixed-bar-inner {
   width: 100%;
-  max-width: 960px;
+  max-width: 720px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -694,9 +654,9 @@ details p {
 
 .fixed-price strong {
   font-family: var(--font-title);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  color: #4F46E5;
+  color: var(--blue-primary);
   line-height: 1;
   display: block;
 }
@@ -705,43 +665,58 @@ details p {
   font-size: 0.72rem;
   color: var(--ink-light);
   text-decoration: line-through;
+  font-weight: 500;
 }
 
 .fixed-bar a {
-  background: var(--btn-grad);
+  background: var(--blue-primary);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 0.9rem;
-  padding: 10px 20px;
-  border-radius: 10px;
-  box-shadow: var(--btn-glow);
+  font-weight: 600;
+  font-size: 0.88rem;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
 }
 
+.fixed-bar a:hover {
+  background: var(--blue-primary-hover);
+}
+
+/* Bouton WhatsApp flottant compact */
 .wa-float {
   position: fixed;
   right: 14px;
-  bottom: 68px;
+  bottom: 64px;
   z-index: 55;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #25D366;
+  background: var(--wa);
   color: #FFFFFF;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: background 0.15s;
+}
+
+.wa-float:hover {
+  background: var(--wa-hover);
 }
 
 .wa-float svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   fill: currentColor;
 }
 
 footer {
   text-align: center;
-  padding-block: 22px 12px;
+  padding-block: 20px 10px;
   color: var(--ink-light);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
 }

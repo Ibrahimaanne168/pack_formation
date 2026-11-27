@@ -78,14 +78,14 @@ mark.hl {
 
 /* Conteneur une seule colonne (max 720px centré) */
 .wrap {
-  max-width: 720px;
+  max-width: 680px;
   margin-inline: auto;
   padding-inline: 16px;
   position: relative;
 }
 
 section {
-  padding-block: 20px; /* Espacement vertical resserré 20-24px */
+  padding-block: 16px; /* Espacement vertical resserré */
 }
 
 .head-left {
@@ -98,11 +98,11 @@ section {
   background-color: var(--yellow-hl);
   color: #111827;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 3px;
-  margin-bottom: 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
   text-transform: uppercase;
 }
 
@@ -120,7 +120,6 @@ section {
 
 /* ==========================================================================
    ZONE 1 : BANDEAU DU HAUT (OFFRE + COMPTE À REBOURS)
-   Bandeau pleine largeur collé en haut, hauteur 36-48px max, texte blanc, chrono jaune
    ========================================================================== */
 .top-promo {
   background: var(--blue-dark);
@@ -210,7 +209,7 @@ section {
 }
 
 .hero-h1 {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--blue-dark);
   line-height: 1.25;
@@ -218,23 +217,23 @@ section {
 
 @media (min-width: 600px) {
   .hero-h1 {
-    font-size: 26px;
+    font-size: 25px;
   }
 }
 
 .hero-desc {
   color: var(--ink);
   font-size: 0.94rem;
-  margin-top: 10px;
+  margin-top: 8px;
   line-height: 1.5;
 }
 
-/* Ligne de prix compacte : barré gris à gauche + nouveau prix 28-30px gras bleu */
+/* Ligne de prix compacte */
 .hero-pricing {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 12px;
   flex-wrap: nowrap;
 }
 
@@ -272,7 +271,7 @@ section {
   background: var(--blue-primary);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   height: 48px;
   padding: 0 16px;
@@ -310,7 +309,7 @@ section {
   flex: none;
 }
 
-/* Badges de paiement : petites pilules grises 12px */
+/* Badges de paiement */
 .pay-badges {
   display: flex;
   flex-wrap: wrap;
@@ -329,93 +328,44 @@ section {
 }
 
 /* ==========================================================================
-   ZONE 3 : BLOC « AU PROGRAMME » + 6 DOMAINES
-   Cartes blanches, bordure 1px #E5E7EB, rayon 10px, padding 14px, gap 12px
-   Icône 20px inline sans pastille
+   DESCRIPTION EN UN SEUL BLOC ÉPURÉ
    ========================================================================== */
-.grid-domains {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-@media (min-width: 580px) {
-  .grid-domains {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.card-domain {
+.desc-card-block {
   background: var(--surface);
   border: 1px solid var(--border-gray);
-  border-radius: 10px;
-  padding: 14px;
-  box-shadow: none;
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow-soft);
 }
 
-.domain-top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
+.lead-text {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+  margin-bottom: 16px;
 }
 
-.domain-ico {
-  font-size: 20px;
-  line-height: 1;
-  flex: none;
+.desc-sub-block {
+  margin-top: 14px;
 }
 
-.card-domain h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--blue-dark);
-}
-
-.domain-list {
+.clean-check-list {
   list-style: none;
   display: grid;
-  gap: 4px;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.clean-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14.5px;
   color: var(--ink);
-  font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.domain-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.domain-list li::before {
-  content: "•";
-  color: var(--blue-primary);
-  font-size: 14px;
-  line-height: 1.3;
-  flex: none;
-}
-
-/* ==========================================================================
-   ZONE 5 : « CE QUE VOUS POURREZ DÉVELOPPER » (LISTE VERTICALE À COCHES BLEUES)
-   Coche ✔ bleue + texte 15px, espacement 10px
-   ========================================================================== */
-.list-benefits {
-  display: grid;
-  gap: 10px;
-}
-
-.item-benefit {
-  background: var(--surface);
-  border: 1px solid var(--border-gray);
-  border-radius: 8px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 15px;
-}
-
-.check-ico {
+.check-bullet {
   color: var(--blue-primary);
   font-weight: 800;
   font-size: 14px;
@@ -423,74 +373,18 @@ section {
   margin-top: 1px;
 }
 
-/* ==========================================================================
-   ZONE 4 : « POUR QUI EST CE PACK ? » (UNE SEULE CARTE AVEC SÉPARATEURS 1px)
-   Chaque ligne : émoji 20px, titre gras 16px, description 14px gris
-   ========================================================================== */
-.card-targets-list {
-  background: var(--surface);
-  border: 1px solid var(--border-gray);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: none;
-}
-
-.target-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+.desc-callout {
+  margin-top: 18px;
   padding: 12px 14px;
-  border-bottom: 1px solid var(--border-gray);
-}
-
-.target-row:last-child {
-  border-bottom: none;
-}
-
-.target-symbol {
-  font-size: 20px;
-  line-height: 1.2;
-  flex: none;
-}
-
-.target-text h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--blue-dark);
-  margin-bottom: 2px;
-}
-
-.target-text p {
-  font-size: 14px;
-  color: var(--ink-secondary);
-  line-height: 1.4;
-}
-
-/* ZONE COMMERCIALE UN PACK, DE NOMBREUSES POSSIBILITÉS */
-.callout-box {
-  background: var(--surface);
-  border: 1px solid var(--border-gray);
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.callout-desc {
-  font-size: 15px;
-  color: var(--ink);
+  background: var(--blue-soft);
+  border: 1px solid var(--border-blue);
+  border-radius: 8px;
+  font-size: 14.5px;
   line-height: 1.5;
-  margin-top: 6px;
-}
-
-.callout-quote {
-  margin-top: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--blue-dark);
 }
 
 /* ==========================================================================
-   ZONE 6 : BLOC SATISFACTION / GARANTIE (BEIGE CRÈME #FFF8E1, BORDURE DORÉE)
-   Rayon 12px, padding 14-16px, titre gras brun #7A5B00, 3 coches ✔ bleues
+   BLOC SATISFACTION / GARANTIE (BEIGE CRÈME #FFF8E1, BORDURE DORÉE)
    ========================================================================== */
 .card-guarantee {
   background: var(--guarantee-bg);
@@ -548,9 +442,14 @@ section {
   color: #7A5B00;
 }
 
+.check-ico {
+  color: var(--blue-primary);
+  font-weight: 800;
+  font-size: 14px;
+}
+
 /* ==========================================================================
-   ZONE 7 : FAQ (LIGNES DÉPLIABLES FOND BLEU TRÈS CLAIR #EAF1FF, BORDURE #BFD3FF)
-   Rayon 10px, padding 12-14px, texte gras bleu foncé 15px, "+" à droite
+   FAQ
    ========================================================================== */
 .faq-list {
   display: grid;
@@ -585,10 +484,6 @@ summary::-webkit-details-marker { display: none; }
   line-height: 1;
 }
 
-details[open] .faq-toggle {
-  content: "−";
-}
-
 details p {
   color: var(--ink);
   margin-top: 8px;
@@ -599,7 +494,7 @@ details p {
 }
 
 /* ==========================================================================
-   ZONE 10 : ASSISTANCE WHATSAPP SOBRE
+   ASSISTANCE WHATSAPP SOBRE
    ========================================================================== */
 .support-box {
   background: var(--surface);
@@ -649,8 +544,7 @@ details p {
 }
 
 /* ==========================================================================
-   ZONE 8 : CARTE FINALE « OBTENEZ LE PACK ULTIME »
-   Carte blanche, bordure 1px bleue, rayon 12px, prix 30-32px bleu sur UNE ligne
+   CARTE FINALE
    ========================================================================== */
 .card-final {
   background: var(--surface);
@@ -710,7 +604,7 @@ details p {
 }
 
 /* ==========================================================================
-   ZONE 9 : BARRE D'ACHAT FIXE EN BAS (HAUTEUR ~60-64px, BOUTON BLEU PLAT 44px)
+   BARRE FIXE EN BAS
    ========================================================================== */
 .fixed-bar {
   position: fixed;
@@ -728,7 +622,7 @@ details p {
 
 .fixed-bar-inner {
   width: 100%;
-  max-width: 720px;
+  max-width: 680px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -772,13 +666,11 @@ details p {
   background: var(--blue-primary-hover);
 }
 
-/* ==========================================================================
-   ZONE 10 : BOUTON WHATSAPP FLOTTANT (44px, 12px AU-DESSUS DE LA BARRE FIXE)
-   ========================================================================== */
+/* WhatsApp flottant */
 .wa-float {
   position: fixed;
   right: 16px;
-  bottom: 74px; /* 12px au-dessus de la barre fixe */
+  bottom: 74px;
   z-index: 55;
   width: 44px;
   height: 44px;

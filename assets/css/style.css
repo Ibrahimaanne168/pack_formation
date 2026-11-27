@@ -1,31 +1,35 @@
 /* ==========================================================================
-   STYLE VISUEL PRO, SOBRE & ORIENTÉ CONVERSION (PALETTE BLEUE UNIE)
-   Zéro dégradé, zéro violet, zéro glow, densité compacte, typographie nette.
+   STYLE RÉFÉRENCE COMMERCIALE (CONVERTIE EN BLEU PRO)
+   Même compacité, mise en page éditoriale, surlignage jaune, encadrés sobres.
    ========================================================================== */
 
 :root {
-  /* Palette de couleurs */
+  /* Palette de la référence adaptée en bleu */
   --bg: #F8FAFC;
   --surface: #FFFFFF;
-  --ink: #1F2937;
-  --ink-muted: #4B5563;
-  --ink-light: #6B7280;
-  --border: #E5E7EB;
-  --border-blue: #DBEAFE;
+  --ink: #111827;                /* Texte très foncé presque noir */
+  --ink-muted: #374151;          /* Corps de texte lisible */
+  --ink-light: #6B7280;          /* Prix barré, notes discrètes */
+  --border: #E5E7EB;            /* Bordure 1px grise standard */
+  --border-blue: #BFDBFE;       /* Bordure encadré bleu */
   
-  /* Bleu unique & sobre */
-  --blue-primary: #1D4ED8;       /* Bleu franc pour boutons, prix, accents */
-  --blue-primary-hover: #1E40AF; /* Hover bouton */
-  --blue-dark: #0F2A5C;          /* Bleu foncé pour bandeau haut & titres */
-  --blue-soft: #EEF4FF;          /* Fond encadrés légers */
-  --highlight-yellow: #FFE97A;   /* Surlignage jaune pâle pour phrases clés */
+  /* Bleu franc & Bleu foncé */
+  --blue-primary: #1D4ED8;       /* Remplace le vert d'accent de la référence */
+  --blue-primary-hover: #1E40AF;
+  --blue-dark: #0F2A5C;          /* Bandeau du haut & titres forts */
+  --blue-soft: #EEF4FF;          /* Encadrés teintés bleu clair */
   
-  /* Utilitaires */
+  /* Surlignage & Garantie */
+  --highlight-yellow: #FEF08A;   /* Surlignage jaune façon stabilo */
+  --guarantee-bg: #FEF9C3;       /* Fond beige/jaune très clair de la garantie */
+  --guarantee-border: #FDE047;   /* Bordure fine garantie */
+  --guarantee-ink: #854D0E;
+  
   --ok: #059669;
   --wa: #25D366;
   --wa-hover: #1EBE5D;
   
-  /* Typographie */
+  /* Typographie de la référence */
   --font-title: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 }
@@ -42,11 +46,11 @@ html {
 
 body {
   background: var(--bg);
-  color: var(--ink);
+  color: var(--ink-muted);
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.5;
-  padding-bottom: 80px; /* Dégagement barre fixe */
+  line-height: 1.55;
+  padding-bottom: 84px; /* Dégagement barre fixe */
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -54,35 +58,29 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-title);
   color: var(--blue-dark);
-  line-height: 1.28;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   font-weight: 700;
 }
 
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
 
-/* Conteneurs resserrés (max 720px) */
+/* Conteneur une seule colonne (max 720px centré) */
 .wrap, .wrap-narrow {
-  max-width: 720px;
+  max-width: 680px;
   margin-inline: auto;
   padding-inline: 16px;
   position: relative;
 }
 
 section {
-  padding-block: 22px;
-}
-
-@media (min-width: 640px) {
-  section {
-    padding-block: 28px;
-  }
+  padding-block: 18px;
 }
 
 .head-center {
-  text-align: center;
-  margin-bottom: 16px;
+  text-align: left;
+  margin-bottom: 14px;
 }
 
 .badge {
@@ -91,32 +89,33 @@ section {
   gap: 5px;
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--blue-primary);
   background: var(--blue-soft);
-  padding: 3px 9px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
   margin-bottom: 6px;
   border: 1px solid var(--border-blue);
 }
 
 .title-sec {
-  font-size: 20px;
+  font-size: 19px;
+  font-weight: 800;
   color: var(--blue-dark);
 }
 
 .sub-sec {
   color: var(--ink-light);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-top: 4px;
 }
 
-/* 1. BANDEAU HAUT COMPACT (~36px) */
+/* 1. BANDEAU HAUT (PLEINE LARGEUR, COMPACT, DÉCOMPTE JAUNE) */
 .top-promo {
   background: var(--blue-dark);
   color: #FFFFFF;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
   padding: 8px 12px;
   min-height: 36px;
@@ -136,99 +135,115 @@ section {
 }
 
 .clock-tag {
-  background: #1E3A8A;
+  background: rgba(0, 0, 0, 0.35);
   color: var(--highlight-yellow);
   font-family: monospace;
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
-/* 2. HERO COMPACT & NET */
+/* 2. EN-TÊTE PRODUIT ÉDITORIAL (VISUEL EN HAUT / TEXTE ALIGNÉ GAUCHE) */
 .hero-box {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px;
-  margin-top: 10px;
-}
-
-@media (min-width: 640px) {
-  .hero-box {
-    padding: 20px;
-    margin-top: 14px;
-  }
+  padding: 18px 16px;
+  margin-top: 12px;
 }
 
 .hero-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-@media (min-width: 580px) {
+/* Sur PC : image compacte à droite ou intégrée en haut comme la référence */
+@media (min-width: 600px) {
   .hero-layout {
+    display: grid;
     grid-template-columns: 1.25fr 0.75fr;
     gap: 20px;
+    align-items: center;
   }
 }
 
+.hero-pic {
+  display: flex;
+  justify-content: center;
+  order: -1; /* Place le visuel produit au-dessus sur mobile comme sur les pages produit */
+}
+
+@media (min-width: 600px) {
+  .hero-pic {
+    order: 2;
+  }
+}
+
+.pack-frame {
+  width: 100%;
+  max-width: 230px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.pack-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .tag-hero {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.75rem;
-  font-weight: 600;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--blue-primary);
   background: var(--blue-soft);
   padding: 3px 8px;
   border-radius: 4px;
   border: 1px solid var(--border-blue);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .hero-h1 {
-  font-size: 24px;
+  font-size: 23px;
+  font-weight: 800;
   color: var(--blue-dark);
 }
 
-@media (min-width: 640px) {
-  .hero-h1 {
-    font-size: 26px;
-  }
-}
-
 .hero-h1 span {
-  color: var(--blue-primary);
-  background: none;
-  -webkit-text-fill-color: initial;
+  background: var(--highlight-yellow);
+  color: var(--blue-dark);
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
 .hero-desc {
   color: var(--ink-muted);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   margin-top: 8px;
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 .hero-pricing {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .now-price {
   font-family: var(--font-title);
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   font-weight: 800;
   color: var(--blue-primary);
   line-height: 1;
 }
 
 .old-price {
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--ink-light);
   text-decoration: line-through;
   font-weight: 500;
@@ -237,31 +252,32 @@ section {
 .pill-discount {
   background: var(--highlight-yellow);
   color: #78350F;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 4px;
+  border: 1px solid #FDE047;
 }
 
-/* Bouton plat, sobre, hauteur 44-48px */
+/* Gros bouton CTA plein style référence */
 .btn-cta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   background: var(--blue-primary);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-size: 0.95rem;
-  font-weight: 600;
-  height: 46px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  height: 48px;
   padding: 0 20px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-top: 14px;
   width: 100%;
-  max-width: 320px;
   cursor: pointer;
   border: none;
+  box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
   transition: background 0.15s ease;
 }
 
@@ -270,17 +286,19 @@ section {
 }
 
 .btn-cta svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
 }
 
 .hero-trust {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   color: var(--ink-light);
   font-size: 0.78rem;
-  margin-top: 10px;
+  margin-top: 8px;
+  text-align: center;
 }
 
 .hero-trust svg {
@@ -290,34 +308,14 @@ section {
   flex: none;
 }
 
-.hero-pic {
-  display: flex;
-  justify-content: center;
-}
-
-.pack-frame {
-  width: 100%;
-  max-width: 220px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: none;
-}
-
-.pack-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* 3. GRILLE DOMAINES (CARTES PLATES 10-12px) */
+/* 3. CORPS DE PAGE : CARTES DES 6 DOMAINES ÉPURÉES */
 .grid-domains {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
-@media (min-width: 540px) {
+@media (min-width: 520px) {
   .grid-domains {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -327,31 +325,30 @@ section {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 14px;
-  box-shadow: none;
+  padding: 13px 14px;
 }
 
 .domain-top {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .domain-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
   background: var(--blue-soft);
   color: var(--blue-primary);
   display: grid;
   place-items: center;
-  font-size: 1rem;
+  font-size: 0.95rem;
   flex: none;
 }
 
 .card-domain h3 {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--blue-dark);
 }
@@ -366,22 +363,23 @@ section {
 
 .domain-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
 }
 
 .domain-list li::before {
-  content: "•";
+  content: "✔";
   color: var(--blue-primary);
-  font-size: 1rem;
-  line-height: 1;
+  font-size: 0.8rem;
+  margin-top: 2px;
+  flex: none;
 }
 
-/* 4. GRILLE PROFILS (À QUI S'ADRESSE CE PACK) */
+/* 4. À QUI S'ADRESSE CE PACK (GRILLE COMPACTE ÉDITORIALE) */
 .grid-targets {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .card-target {
@@ -389,25 +387,19 @@ section {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px;
-  text-align: center;
+  text-align: left;
 }
 
 .target-ico {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--blue-soft);
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  margin: 0 auto 6px;
+  font-size: 1.15rem;
+  margin-bottom: 4px;
 }
 
 .card-target h3 {
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--blue-dark);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .card-target p {
@@ -416,17 +408,11 @@ section {
   line-height: 1.35;
 }
 
-/* 5. AVANTAGES (LISTE SIMPLE, COCHES BLEUES) */
+/* 5. AVANTAGES (COCHES SIMPLES STYLE RÉFÉRENCE) */
 .grid-benefits {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
-}
-
-@media (min-width: 540px) {
-  .grid-benefits {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .card-benefit {
@@ -436,7 +422,7 @@ section {
   padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .check-circle {
@@ -447,89 +433,88 @@ section {
   color: var(--blue-primary);
   display: grid;
   place-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   flex: none;
 }
 
 .card-benefit span {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink);
 }
 
-/* 6. ENCADRÉ GARANTIE (FOND BLEU TRÈS CLAIR, RAYON 10px) */
+/* 6. GARANTIE EN BEIGE/JAUNE TRÈS CLAIR STYLE RÉFÉRENCE */
 .card-guarantee {
-  background: var(--blue-soft);
-  border: 1px solid var(--border-blue);
+  background: var(--guarantee-bg);
+  border: 1px solid var(--guarantee-border);
   border-radius: 10px;
-  padding: 18px 16px;
-  text-align: center;
+  padding: 16px;
+  text-align: left;
 }
 
 .shield-badge {
-  width: 36px;
-  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #FFFFFF;
   color: var(--blue-primary);
-  display: grid;
-  place-items: center;
-  margin: 0 auto 8px;
-  border: 1px solid var(--border-blue);
+  margin-bottom: 8px;
+  border: 1px solid var(--guarantee-border);
 }
 
 .shield-badge svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 .card-guarantee h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--blue-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--guarantee-ink);
 }
 
 .card-guarantee p {
-  color: var(--ink-muted);
-  font-size: 0.86rem;
-  margin-top: 5px;
-  max-width: 480px;
-  margin-inline: auto;
+  color: #713F12;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  line-height: 1.45;
 }
 
 .guarantee-points {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 6px;
+  margin-top: 10px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--guarantee-ink);
 }
 
 .guarantee-points span {
   background: #FFFFFF;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 3px 8px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid var(--border-blue);
+  border: 1px solid var(--guarantee-border);
 }
 
-/* 7. FAQ ACCORDÉON SOBRE */
+/* 7. FAQ ACCORDÉON SOBRE AVEC LIEN AFFICHER */
 .faq-list {
   display: grid;
-  gap: 8px;
+  gap: 7px;
 }
 
 details {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 11px 14px;
+  padding: 10px 12px;
 }
 
 summary {
@@ -541,7 +526,7 @@ summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 summary::-webkit-details-marker { display: none; }
@@ -560,7 +545,7 @@ details[open] summary::after {
 
 details p {
   color: var(--ink-muted);
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 0.84rem;
   line-height: 1.45;
 }
@@ -570,13 +555,13 @@ details p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 18px 16px;
+  padding: 16px;
   text-align: center;
 }
 
 .support-box h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
   color: var(--blue-dark);
 }
 
@@ -584,8 +569,6 @@ details p {
   color: var(--ink-muted);
   font-size: 0.85rem;
   margin-top: 4px;
-  max-width: 440px;
-  margin-inline: auto;
 }
 
 .btn-wa-inline {
@@ -596,12 +579,12 @@ details p {
   background: var(--wa);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.88rem;
   height: 42px;
-  padding: 0 18px;
+  padding: 0 16px;
   border-radius: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
   transition: background 0.15s ease;
 }
 
@@ -615,21 +598,21 @@ details p {
   fill: currentColor;
 }
 
-/* 9. CARTE FINALE */
+/* 9. CARTE FINALE D'ACHAT (ENCADRÉ BLEU CLAIR SOBRE) */
 .card-final {
-  background: var(--surface);
+  background: var(--blue-soft);
   border: 1px solid var(--border-blue);
   border-radius: 12px;
-  padding: 22px 16px;
+  padding: 20px 16px;
   text-align: center;
 }
 
 .card-final h2 {
-  font-size: 20px;
+  font-size: 19px;
   color: var(--blue-dark);
 }
 
-/* 10. BARRE FIXE EN BAS (FOND BLANC, FILET FIN, COMPACTE) */
+/* 10. BARRE FIXE EN BAS (PRIX GAUCHE + BOUTON ACHETER COMPACT) */
 .fixed-bar {
   position: fixed;
   left: 0;
@@ -645,7 +628,7 @@ details p {
 
 .fixed-bar-inner {
   width: 100%;
-  max-width: 720px;
+  max-width: 680px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -654,7 +637,7 @@ details p {
 
 .fixed-price strong {
   font-family: var(--font-title);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--blue-primary);
   line-height: 1;
@@ -672,7 +655,7 @@ details p {
   background: var(--blue-primary);
   color: #FFFFFF;
   font-family: var(--font-title);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.88rem;
   height: 40px;
   padding: 0 18px;
@@ -691,7 +674,7 @@ details p {
 .wa-float {
   position: fixed;
   right: 14px;
-  bottom: 64px;
+  bottom: 60px;
   z-index: 55;
   width: 42px;
   height: 42px;
@@ -700,12 +683,7 @@ details p {
   color: #FFFFFF;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: background 0.15s;
-}
-
-.wa-float:hover {
-  background: var(--wa-hover);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .wa-float svg {
@@ -716,7 +694,7 @@ details p {
 
 footer {
   text-align: center;
-  padding-block: 20px 10px;
+  padding-block: 18px 8px;
   color: var(--ink-light);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
 }

@@ -85,7 +85,7 @@ mark.hl {
 }
 
 section {
-  padding-block: 16px; /* Espacement vertical resserré */
+  padding-block: 14px; /* Espacement vertical resserré */
 }
 
 .head-left {
@@ -158,7 +158,7 @@ section {
 }
 
 /* ==========================================================================
-   ZONE 2 : EN-TÊTE PRODUIT (VISUEL + TITRE + PRIX + BOUTON)
+   EN-TÊTE ÉPURÉ : PHOTO + TITRE "PACK DE 20 FORMATIONS" + PRIX + BOUTON
    ========================================================================== */
 .hero-box {
   background: var(--surface);
@@ -172,7 +172,7 @@ section {
 .hero-pic {
   display: flex;
   justify-content: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .pack-frame {
@@ -195,37 +195,11 @@ section {
   flex-direction: column;
 }
 
-.tag-hero {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--blue-primary);
-  background: var(--blue-soft);
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--border-blue);
-  margin-bottom: 8px;
-}
-
 .hero-h1 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   color: var(--blue-dark);
   line-height: 1.25;
-}
-
-@media (min-width: 600px) {
-  .hero-h1 {
-    font-size: 25px;
-  }
-}
-
-.hero-desc {
-  color: var(--ink);
-  font-size: 0.94rem;
-  margin-top: 8px;
-  line-height: 1.5;
 }
 
 /* Ligne de prix compacte */
@@ -233,7 +207,7 @@ section {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
   flex-wrap: nowrap;
 }
 
@@ -328,7 +302,7 @@ section {
 }
 
 /* ==========================================================================
-   DESCRIPTION EN UN SEUL BLOC ÉPURÉ
+   DESCRIPTION EN UN SEUL BLOC SÉPARÉ EN DESSOUS
    ========================================================================== */
 .desc-card-block {
   background: var(--surface);
@@ -338,22 +312,42 @@ section {
   box-shadow: var(--shadow-soft);
 }
 
-.lead-text {
+.desc-lead {
   font-size: 15px;
+  font-weight: 600;
+  color: var(--blue-dark);
+  line-height: 1.45;
+}
+
+.desc-highlight {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-primary);
+  margin-top: 6px;
+}
+
+.lead-text {
+  font-size: 14.5px;
   color: var(--ink);
-  line-height: 1.55;
-  margin-bottom: 16px;
+  line-height: 1.5;
 }
 
 .desc-sub-block {
-  margin-top: 14px;
+  margin-top: 16px;
+}
+
+.desc-sub-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--blue-dark);
+  margin-bottom: 6px;
 }
 
 .clean-check-list {
   list-style: none;
   display: grid;
   gap: 7px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .clean-check-list li {

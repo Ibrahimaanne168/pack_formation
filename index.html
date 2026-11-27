@@ -266,48 +266,22 @@
       justify-content: center;
     }
 
-    /* ---- DOMAINES ---- */
-    .domains-stack { display: grid; gap: 10px; }
-    .domain-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
+    /* ---- SOMMAIRE DOMAINES ---- */
+    .summary-domains {
+      list-style: none;
+      padding: 0; margin: 0;
+      display: grid;
+      gap: 0;
     }
-    .domain-card h3 {
-      font-size: 15px;
-      font-weight: 700;
+    .summary-domains li {
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--blue-dark);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .domain-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
-    .domain-items li {
-      position: relative;
-      padding-left: 22px;
-      font-size: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
       line-height: 1.4;
-      color: var(--ink);
     }
-    .domain-items li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 1px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-weight: 800;
-      font-size: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .summary-domains li:last-child { border-bottom: none; }
 
     /* ---- POUR QUI ---- */
     .targets-card {
@@ -646,73 +620,16 @@
         <p class="sub-sec">Explorez différents domaines et enrichissez vos compétences à votre rythme.</p>
       </div>
 
-      <div class="domains-stack">
-        <article class="domain-card">
-          <h3>🤖 Intelligence Artificielle &amp; Productivité</h3>
-          <ul class="domain-items">
-            <li>Automatisation sur ChatGPT</li>
-            <li>Optimiser votre flux de travail</li>
-            <li>ChatGPT de A à Z : la formation ultime pour maîtriser ChatGPT</li>
-            <li>Créer des images avec l'IA de MidJourney</li>
-          </ul>
-        </article>
-
-        <article class="domain-card">
-          <h3>💻 Programmation &amp; No-code</h3>
-          <ul class="domain-items">
-            <li>Débuter et apprendre à programmer en Python</li>
-            <li>Excel VBA pour débutants</li>
-            <li>Maîtriser Windows 11</li>
-            <li>Formation WordPress : créer un site rapidement en partant de zéro</li>
-          </ul>
-        </article>
-
-        <article class="domain-card">
-          <h3>🛍️ E-commerce &amp; Business</h3>
-          <ul class="domain-items">
-            <li>Importation Chine-Afrique (Alibaba)</li>
-            <li>Créer un e-commerce qui cartonne en Dropshipping</li>
-            <li>Créer une boutique Shopify à partir de zéro</li>
-            <li>Formation en Affiliation Premium pour devenir super-affilié</li>
-            <li>Formation sur Print on Demand</li>
-            <li>ComeUp.com (ex-5euros) : débuter efficacement comme freelance</li>
-          </ul>
-        </article>
-
-        <article class="domain-card">
-          <h3>📈 Marketing Digital &amp; Vente</h3>
-          <ul class="domain-items">
-            <li>Formation Facebook Ads de débutant à expert (+26 heures)</li>
-            <li>Publicité sur les réseaux : créer des campagnes efficaces</li>
-            <li>L'essentiel de Google Analytics 4 (GA4)</li>
-          </ul>
-        </article>
-
-        <article class="domain-card">
-          <h3>🎬 Création Vidéo &amp; Audio</h3>
-          <ul class="domain-items">
-            <li>Apprendre le mixage audio</li>
-            <li>Formation DaVinci Resolve</li>
-            <li>Apprendre le montage comme un pro</li>
-            <li>Formation montage vidéo</li>
-          </ul>
-        </article>
-
-        <article class="domain-card">
-          <h3>💼 Finance &amp; Investissement</h3>
-          <ul class="domain-items">
-            <li>Formation sur l'investissement boursier</li>
-            <li>Formation en Trading</li>
-            <li>Réussissez vos prises de parole en public</li>
-          </ul>
-        </article>
-
-        <article class="domain-card">
-          <h3>🌍 Langues</h3>
-          <ul class="domain-items">
-            <li>Apprendre l'anglais de A à Z</li>
-          </ul>
-        </article>
+      <div class="card" style="padding:12px 14px;">
+        <ul class="summary-domains">
+          <li>🤖 Intelligence Artificielle &amp; Productivité</li>
+          <li>💻 Programmation &amp; No-code</li>
+          <li>🛍️ E-commerce &amp; Business</li>
+          <li>📈 Marketing Digital &amp; Vente</li>
+          <li>🎬 Création Vidéo &amp; Audio</li>
+          <li>💼 Finance &amp; Investissement</li>
+          <li>🌍 Langues</li>
+        </ul>
       </div>
     </section>
 

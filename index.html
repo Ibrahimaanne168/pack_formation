@@ -152,6 +152,20 @@
       object-fit: cover;
     }
 
+    .programme-img-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #111;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .programme-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     /* PRIX SANS DÉBORDEMENT */
     .pricing-line {
       display: flex;
@@ -671,9 +685,13 @@
       </div>
 
       <div class="card">
-        <p style="font-size:14.5px; line-height:1.6; color:var(--ink);">
+        <p style="font-size:14.5px; line-height:1.6; color:var(--ink); margin-bottom:14px;">
           Plus de <strong>20 formations variées</strong> sur le digital : intelligence artificielle, montage vidéo, e-commerce, marketing digital, programmation, finance et langues. Des contenus pratiques, accessibles à tous, pour apprendre à ton rythme et développer de vraies compétences.
         </p>
+
+        <div class="programme-img-wrap">
+          <img src="assets/images/programme-preview.jpg" alt="Aperçu des dossiers et formations incluses dans le pack" loading="lazy">
+        </div>
       </div>
     </section>
 

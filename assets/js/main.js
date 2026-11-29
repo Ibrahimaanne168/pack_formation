@@ -10,8 +10,8 @@
   const TRUSTED_CONFIG = Object.freeze({
     chariowCheckout: Object.freeze("https://elhadji.mychariow.shop/prd_30xbv0zp"),
     whatsappUrl: Object.freeze("https://wa.me/221767327046"),
-    promoStorageKey: Object.freeze("pack_timer_24h"),
-    promoDurationHours: 24
+    promoStorageKey: Object.freeze("pack_timer_48h"),
+    promoDurationHours: 48
   });
 
   // 2. Module de Télémétrie (Visites & Clics)

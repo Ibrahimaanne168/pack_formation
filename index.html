@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.3">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
 
   <style>
     :root {
@@ -239,6 +239,28 @@
     .btn-main:hover  { background: #1E40AF; }
     .btn-main:active { transform: scale(.98); }
 
+    .chariow-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .chariow-strip-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .chariow-strip-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
     .trust-mention {
       display: flex;
       align-items: center;
@@ -604,7 +626,7 @@
     <!-- SECTION 2 : EN-TÊTE PRODUIT -->
     <header class="card hero-header" style="margin-top:14px;">
       <div class="pack-visual">
-        <img src="assets/images/pack-cover.jpg" alt="Pack Ultime de 20 Formations" width="528" height="660" fetchpriority="high">
+        <img src="assets/images/pack-cover-48h.jpg?v=3" alt="Pack Ultime de 20 Formations" width="528" height="660" fetchpriority="high">
       </div>
 
       <div class="hero-content">
@@ -626,16 +648,20 @@
           </a>
         </div>
 
-        <div class="trust-mention">
-          🔒 <span>Paiement 100 % sécurisé via Chariow</span>
-        </div>
+        <!-- BANDEAU DE PAIEMENT SÉCURISÉ CHARIOW -->
+        <div class="chariow-strip">
+          <div class="chariow-strip-inner">
+            <img src="assets/images/chariow-logo.png" alt="Logo Chariow" class="chariow-strip-logo" width="24" height="24">
+            <span>Paiement 100 % sécurisé avec <strong>Chariow</strong></span>
+          </div>
 
-        <div class="pay-badges-row">
-          <span class="pay-badge-pill">Wave</span>
-          <span class="pay-badge-pill">Orange Money</span>
-          <span class="pay-badge-pill">MTN</span>
-          <span class="pay-badge-pill">Moov</span>
-          <span class="pay-badge-pill">Carte Bancaire</span>
+          <div class="pay-badges-row">
+            <span class="pay-badge-pill">Wave</span>
+            <span class="pay-badge-pill">Orange Money</span>
+            <span class="pay-badge-pill">MTN</span>
+            <span class="pay-badge-pill">Moov</span>
+            <span class="pay-badge-pill">Carte Bancaire</span>
+          </div>
         </div>
       </div>
     </header>

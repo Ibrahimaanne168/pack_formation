@@ -236,6 +236,28 @@ section { padding-block: 14px; }
 .btn-main:active { transform: scale(.98); }
 
 /* ---- TRUST & BADGES ---- */
+.chariow-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.chariow-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.chariow-strip-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
 .trust-mention {
   display: flex;
   align-items: center;

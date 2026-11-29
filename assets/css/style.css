@@ -235,28 +235,39 @@ section { padding-block: 14px; }
 .btn-main:hover  { background: #1E40AF; }
 .btn-main:active { transform: scale(.98); }
 
-/* ---- TRUST & BADGES ---- */
-.chariow-strip {
-  margin-top: 12px;
-  padding: 10px 12px;
-  background: #F8FAFC;
+/* ---- CARTE FINE DE RÉASSURANCE CHARIOW ---- */
+.chariow-slim-card {
+  padding: 10px 16px;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
 }
-.chariow-strip-inner {
+.chariow-slim-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chariow-brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink);
-  margin-bottom: 8px;
+  white-space: nowrap;
 }
-.chariow-strip-logo {
-  width: 24px;
-  height: 24px;
+.chariow-logo-icon {
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   flex-shrink: 0;
   display: block;
+}
+.chariow-slim-card .pay-badges-row {
+  margin-top: 0;
+  gap: 6px;
 }
 .trust-mention {
   display: flex;
